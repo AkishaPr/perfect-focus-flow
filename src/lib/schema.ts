@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { toMin } from "./calendar";
 import {
+  CONTENT_KINDS,
   MISTAKE_CAUSES,
   SUBJECTS,
   TASK_TYPES,
@@ -80,6 +81,13 @@ export const taskSchema = z.object({
   createdAt: z.string().min(1),
   /** ISO timestamp set when the task is marked done (used from Stage 3b on). */
   completedAt: z.string().min(1).optional(),
+  source: z.string().optional(),
+  sourceUrl: z.string().optional(),
+  sourceId: z.string().optional(),
+  contentKind: z.enum(CONTENT_KINDS).optional(),
+  notes: z.string().optional(),
+  askHomework: z.boolean().optional(),
+  homeworkAskedAt: z.string().min(1).optional(),
 });
 
 export const goalSchema = z.object({
@@ -116,6 +124,13 @@ export const markSchema = z
     date: dateStr,
     score: nonNeg,
     max: z.number().finite().positive(),
+    analysis: z.string().optional(),
+    sourceUrl: z.string().optional(),
+    sourceId: z.string().optional(),
+    mcqScore: nonNeg.optional(),
+    essayScore: nonNeg.optional(),
+    rank: z.string().optional(),
+    classAverage: nonNeg.optional(),
   })
   .refine((m) => m.score <= m.max, "score exceeds max");
 

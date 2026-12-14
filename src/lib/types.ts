@@ -72,6 +72,18 @@ export interface CalEvent {
   end: string; // Earlier than start means the following calendar day; equal times are invalid.
 }
 
+/** What a synced task came from on a teacher site. */
+export const CONTENT_KINDS = [
+  "theory",
+  "revision",
+  "paper",
+  "marking",
+  "answer-sheet",
+  "homework",
+  "other",
+] as const;
+export type ContentKind = (typeof CONTENT_KINDS)[number];
+
 export interface Task {
   id: string;
   title: string;
@@ -89,6 +101,19 @@ export interface Task {
   createdAt: string;
   /** ISO timestamp set when the task is marked done. */
   completedAt?: string | undefined;
+  /** Where Muse found this content, e.g. "ap.lk". */
+  source?: string | undefined;
+  /** Link back to the content on the teacher site. */
+  sourceUrl?: string | undefined;
+  /** Stable id of the content on the source site; sync dedupes on it. */
+  sourceId?: string | undefined;
+  contentKind?: ContentKind | undefined;
+  /** Relevant detail Muse extracted (lesson scope, paper info, analysis). */
+  notes?: string | undefined;
+  /** Theory/revision from a teacher: ask about homework when finished. */
+  askHomework?: boolean | undefined;
+  /** ISO timestamp the homework question was answered (or dismissed). */
+  homeworkAskedAt?: string | undefined;
 }
 
 export interface Goal {
@@ -128,6 +153,14 @@ export interface PaperMark {
   date: string;
   score: number;
   max: number;
+  /** Muse's overall analysis of the marked paper, in plain text. */
+  analysis?: string | undefined;
+  sourceUrl?: string | undefined;
+  sourceId?: string | undefined;
+  mcqScore?: number | undefined;
+  essayScore?: number | undefined;
+  rank?: string | undefined;
+  classAverage?: number | undefined;
 }
 
 /** One question (or part) where marks were lost, logged after a paper. */

@@ -10,6 +10,7 @@ import {
   Timer,
 } from "lucide-react";
 import { Celebrations } from "@/components/Celebrations";
+import { HomeworkPrompt } from "@/components/HomeworkPrompt";
 import { PopoutHost } from "@/components/TimerPopout";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -19,6 +20,7 @@ import { hydratePlanLog } from "@/lib/recovery/log";
 import { stagger } from "@/lib/motion";
 import { armSound } from "@/lib/sound";
 import { getBackupRaw, hydrateStore, type RecoveryNotice } from "@/lib/store";
+import { MUSE_SYNC_POLL_MS, syncMuseTasks } from "@/lib/muse-sync";
 
 const NAV = [
   { to: "/", label: "Today", icon: LayoutDashboard },
@@ -88,11 +90,22 @@ export function AppShell({ children }: { children: ReactNode }) {
   // Sounds are only allowed once the person has touched the page; get ready for the first touch.
   useEffect(() => armSound(), []);
   useEffect(() => {
+    let poll: ReturnType<typeof setInterval> | undefined;
     Promise.all([hydrateStore(), hydrateTimer(), hydratePlanLog()])
       // Only set when present: a second (dev StrictMode) run finds nothing left to report.
-      .then(([n]) => n && setNotice(n))
+      .then(([n]) => {
+        if (n) setNotice(n);
+        // Merge anything Muse pushed to muse-tasks.json in the repo, then
+        // keep checking while the app stays open (the Electron launcher is
+        // often left running). Silent when unreachable; a toast appears
+        // only if items were actually added. Idempotent, so a second (dev
+        // StrictMode) run adds nothing twice.
+        void syncMuseTasks();
+        poll = setInterval(() => void syncMuseTasks(), MUSE_SYNC_POLL_MS);
+      })
       .catch((e) => console.error("Failed to load saved data", e))
       .finally(() => setReady(true));
+    return () => clearInterval(poll);
   }, []);
 
   return (
@@ -162,6 +175,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <TimerDock />
               <PopoutHost />
               <Celebrations />
+              <HomeworkPrompt />
             </>
           ) : (
             // Saved data loads in a blink, so the text waits 200ms before showing: no flash on a fast load.

@@ -450,7 +450,16 @@ function PaperMarks({ marks, now }: { marks: PaperMark[]; now: Date }) {
                     <span className="block truncate">{m.paperName || "Untitled paper"}</span>
                     <span className="text-xs text-muted-foreground">
                       {SUBJECT_LABEL[m.subject]}
+                      {m.mcqScore !== undefined && ` · MCQ ${m.mcqScore}`}
+                      {m.essayScore !== undefined && ` · Essay ${m.essayScore}`}
+                      {m.classAverage !== undefined && ` · class avg ${m.classAverage}`}
+                      {m.rank && ` · rank ${m.rank}`}
                     </span>
+                    {m.analysis && (
+                      <span className="mt-1 block whitespace-pre-line text-xs text-muted-foreground">
+                        {m.analysis}
+                      </span>
+                    )}
                   </span>
                   <span className="shrink-0 text-right">
                     <span className="block font-medium">{formatPercent(markPercent(m))}</span>
