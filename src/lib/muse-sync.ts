@@ -1,0 +1,286 @@
+import { toast } from "sonner";
+import { z } from "zod";
+import { eventSchema, markSchema, mistakeSchema, taskSchema } from "./schema";
+import { useStore } from "./store";
+import type { CalEvent, Mistake, PaperMark, Task } from "./types";
+
+/**
+ * GitHub sync: Muse pushes new classes, papers, tasks and marks into
+ * `public/muse-tasks.json` in the repo; the app fetches that file from
+ * GitHub on startup (and every 15 minutes while open) and merges anything
+ * new into the store.
+ *
+ * Fetching the repo copy directly is what makes this work in the Electron
+ * launcher: Muse can update the file in the repo and the already-built
+ * desktop app picks it up on its next launch or poll, with no rebuild.
+ * The same-origin copy is only a fallback for offline/dev use. A missing
+ * file, a failed fetch or bad JSON is silent: the app just starts with
+ * the data it already has.
+ *
+ * Safety rules:
+ * - Nothing already in the store is ever changed or deleted. Incoming items
+ *   are only *added*, and only when nothing like them is already there.
+ * - Dedup: events by title + date (+ weekday/start when there is no date),
+ *   tasks by title + deadline, marks by paper name + date. An incoming item
+ *   with an id already in the store is also skipped, so re-importing the
+ *   same file never duplicates anything.
+ * - Items merged once are remembered in localStorage (`SEEN_KEY`), so if
+ *   Akeesha deletes a synced item it is not silently re-added on the next
+ *   startup.
+ * - Each incoming entry is validated on its own against the app's existing
+ *   Zod schemas; one bad entry is skipped, the rest still merge.
+ */
+
+/** Repo copy Muse updates. Raw GitHub serves it with CORS, no credentials. */
+export const MUSE_SYNC_REMOTE_URL =
+  "https://raw.githubusercontent.com/AkishaPr/perfect-focus-flow/main/public/muse-tasks.json";
+
+/** Bundled copy, used only when the repo copy cannot be reached. */
+export const MUSE_SYNC_LOCAL_URL = "/muse-tasks.json";
+
+/** How often an open app re-checks for new items Muse pushed. */
+export const MUSE_SYNC_POLL_MS = 15 * 60 * 1000;
+
+/** Remote first (cache-busted), bundled copy as fallback. */
+export function museSyncUrls(now: number = Date.now()): string[] {
+  return [`${MUSE_SYNC_REMOTE_URL}?v=${now}`, MUSE_SYNC_LOCAL_URL];
+}
+
+/** Ids already merged once, so a deleted item is not re-added on startup. */
+const SEEN_KEY = "alcc:muse-sync:seen";
+
+export interface MuseSyncCounts {
+  events: number;
+  tasks: number;
+  marks: number;
+  mistakes: number;
+}
+
+export const emptySyncCounts = (): MuseSyncCounts => ({
+  events: 0,
+  tasks: 0,
+  marks: 0,
+  mistakes: 0,
+});
+
+export const totalSynced = (c: MuseSyncCounts): number => c.events + c.tasks + c.marks + c.mistakes;
+
+export interface MuseSyncInput {
+  events?: CalEvent[];
+  tasks?: Task[];
+  marks?: PaperMark[];
+  mistakes?: Mistake[];
+}
+
+export interface MuseSyncExisting {
+  events: CalEvent[];
+  tasks: Task[];
+  marks: PaperMark[];
+  mistakes: Mistake[];
+}
+
+/** Same rule the file itself documents: an event is "the same" by title + date. */
+export const eventKey = (e: CalEvent): string =>
+  `${e.title}|${e.date ?? ""}|${e.weekday ?? ""}|${e.start}`;
+
+/** A task is "the same" by its source-site id when it has one, else title + due date. */
+export const taskKey = (t: Task): string =>
+  t.sourceId ? `src:${t.source ?? ""}:${t.sourceId}` : `${t.title}|${t.deadline ?? ""}`;
+
+/** A mark is "the same" by its source-site id when it has one, else paper + date. */
+export const markKey = (m: PaperMark): string =>
+  m.sourceId ? `src:${m.sourceId}` : `${m.paperName}|${m.date}`;
+
+/** A mistake is "the same" by paper + topic + date + marks lost. */
+export const mistakeKey = (m: Mistake): string =>
+  `${m.paperName ?? ""}|${m.topic}|${m.date}|${m.marksLost}`;
+
+/**
+ * Pure merge: return only the incoming items that are not already in the
+ * store, not already merged once, and not duplicates of each other.
+ * Nothing here touches the store, so it is unit-testable.
+ */
+export function pickNewMuseItems(
+  existing: MuseSyncExisting,
+  incoming: MuseSyncInput,
+  seenIds: ReadonlySet<string>,
+): MuseSyncInput {
+  const seenEvents = new Set(existing.events.map(eventKey));
+  const seenEventIds = new Set(existing.events.map((e) => e.id));
+  const seenTasks = new Set(existing.tasks.map(taskKey));
+  const seenTaskIds = new Set(existing.tasks.map((t) => t.id));
+  const seenMarks = new Set(existing.marks.map(markKey));
+  const seenMarkIds = new Set(existing.marks.map((m) => m.id));
+  const seenMistakes = new Set(existing.mistakes.map(mistakeKey));
+  const seenMistakeIds = new Set(existing.mistakes.map((m) => m.id));
+
+  const events: CalEvent[] = [];
+  for (const e of incoming.events ?? []) {
+    if (seenIds.has(e.id) || seenEventIds.has(e.id) || seenEvents.has(eventKey(e))) continue;
+    seenEvents.add(eventKey(e));
+    seenEventIds.add(e.id);
+    events.push(e);
+  }
+  const tasks: Task[] = [];
+  for (const t of incoming.tasks ?? []) {
+    if (seenIds.has(t.id) || seenTaskIds.has(t.id) || seenTasks.has(taskKey(t))) continue;
+    seenTasks.add(taskKey(t));
+    seenTaskIds.add(t.id);
+    tasks.push(t);
+  }
+  const marks: PaperMark[] = [];
+  for (const m of incoming.marks ?? []) {
+    if (seenIds.has(m.id) || seenMarkIds.has(m.id) || seenMarks.has(markKey(m))) continue;
+    seenMarks.add(markKey(m));
+    seenMarkIds.add(m.id);
+    marks.push(m);
+  }
+  const mistakes: Mistake[] = [];
+  for (const m of incoming.mistakes ?? []) {
+    if (seenIds.has(m.id) || seenMistakeIds.has(m.id) || seenMistakes.has(mistakeKey(m))) continue;
+    seenMistakes.add(mistakeKey(m));
+    seenMistakeIds.add(m.id);
+    mistakes.push(m);
+  }
+  return { events, tasks, marks, mistakes };
+}
+
+/** Validate one collection entry-by-entry: a bad entry is skipped, the rest survive. */
+function validList<S extends z.ZodTypeAny>(raw: unknown, schema: S): z.output<S>[] {
+  if (!Array.isArray(raw)) return [];
+  const out: z.output<S>[] = [];
+  for (const entry of raw) {
+    const r = schema.safeParse(entry);
+    if (r.success) out.push(r.data);
+  }
+  return out;
+}
+
+/**
+ * Validate a fetched muse-tasks.json: only the `events`, `tasks`, `marks`
+ * and `mistakes` collections are read (goals/blocks/sessions/settings in the file are
+ * ignored — sync never touches those). Returns empty collections for
+ * anything missing or malformed.
+ */
+export function parseMuseSyncFile(raw: unknown): Required<MuseSyncInput> {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+    return { events: [], tasks: [], marks: [], mistakes: [] };
+  }
+  const obj = raw as Record<string, unknown>;
+  // The casts bridge zod's optional-as-undefined output and the store
+  // types' exactOptionalPropertyTypes; entries were just validated above.
+  return {
+    events: validList(obj["events"], eventSchema) as CalEvent[],
+    tasks: validList(obj["tasks"], taskSchema) as Task[],
+    marks: validList(obj["marks"], markSchema) as PaperMark[],
+    mistakes: validList(obj["mistakes"], mistakeSchema) as Mistake[],
+  };
+}
+
+function loadSeenIds(): Set<string> {
+  try {
+    if (typeof localStorage === "undefined") return new Set();
+    const raw = localStorage.getItem(SEEN_KEY);
+    if (!raw) return new Set();
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return new Set();
+    return new Set(parsed.filter((x): x is string => typeof x === "string"));
+  } catch {
+    return new Set();
+  }
+}
+
+function saveSeenIds(ids: Set<string>): void {
+  try {
+    if (typeof localStorage === "undefined") return;
+    localStorage.setItem(SEEN_KEY, JSON.stringify([...ids]));
+  } catch {
+    /* A failed write must not break startup; the dedup-by-title rule still applies. */
+  }
+}
+
+function describeCounts(c: MuseSyncCounts): string {
+  const parts: string[] = [];
+  if (c.events > 0) parts.push(`${c.events} class${c.events === 1 ? "" : "es"}`);
+  if (c.tasks > 0) parts.push(`${c.tasks} task${c.tasks === 1 ? "" : "s"}`);
+  if (c.marks > 0) parts.push(`${c.marks} mark${c.marks === 1 ? "" : "s"}`);
+  if (c.mistakes > 0) parts.push(`${c.mistakes} mistake${c.mistakes === 1 ? "" : "s"}`);
+  return parts.join(", ");
+}
+
+/** First reachable copy wins: repo copy, then the bundled fallback. */
+async function fetchMuseSyncFile(): Promise<Required<MuseSyncInput> | null> {
+  for (const url of museSyncUrls()) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) continue;
+      return parseMuseSyncFile(await res.json());
+    } catch {
+      /* Try the next copy. */
+    }
+  }
+  return null;
+}
+
+let syncInFlight: Promise<MuseSyncCounts> | null = null;
+
+/**
+ * Fetch muse-tasks.json and merge anything new into the store. Call on the
+ * client after the store has hydrated, then on a poll interval. Concurrent
+ * calls share one run. Returns how many items were added. Fails silently
+ * (missing file, offline, bad JSON, bad entries): the app just starts with
+ * the data it already has, and a toast appears only when something was
+ * actually added.
+ */
+export function syncMuseTasks(): Promise<MuseSyncCounts> {
+  // Unit tests render the shell too; never hit the network from them.
+  if (import.meta.env?.MODE === "test") return Promise.resolve(emptySyncCounts());
+  if (!syncInFlight) {
+    syncInFlight = runMuseSync().finally(() => {
+      syncInFlight = null;
+    });
+  }
+  return syncInFlight;
+}
+
+async function runMuseSync(): Promise<MuseSyncCounts> {
+  const none = emptySyncCounts();
+  try {
+    const incoming = await fetchMuseSyncFile();
+    if (!incoming) return none;
+    if (
+      incoming.events.length === 0 &&
+      incoming.tasks.length === 0 &&
+      incoming.marks.length === 0 &&
+      incoming.mistakes.length === 0
+    )
+      return none;
+
+    const state = useStore.getState();
+    const seen = loadSeenIds();
+    const fresh = pickNewMuseItems(state, incoming, seen);
+    const counts: MuseSyncCounts = {
+      events: fresh.events?.length ?? 0,
+      tasks: fresh.tasks?.length ?? 0,
+      marks: fresh.marks?.length ?? 0,
+      mistakes: fresh.mistakes?.length ?? 0,
+    };
+    if (totalSynced(counts) === 0) return none;
+
+    for (const e of fresh.events ?? []) state.upsertEvent(e);
+    for (const t of fresh.tasks ?? []) state.upsertTask(t);
+    for (const m of fresh.marks ?? []) state.upsertMark(m);
+    for (const m of fresh.mistakes ?? []) state.upsertMistake(m);
+    for (const e of fresh.events ?? []) seen.add(e.id);
+    for (const t of fresh.tasks ?? []) seen.add(t.id);
+    for (const m of fresh.marks ?? []) seen.add(m.id);
+    for (const m of fresh.mistakes ?? []) seen.add(m.id);
+    saveSeenIds(seen);
+
+    toast.success(`Muse added ${describeCounts(counts)} to your planner.`);
+    return counts;
+  } catch {
+    // Offline, missing file, bad JSON: start with existing data, say nothing.
+    return none;
+  }
+}

@@ -176,6 +176,27 @@ export function TaskDialog({ initial, onClose }: { initial: Task | null; onClose
             </div>
             <Switch checked={t.splittable} onCheckedChange={(v) => set({ splittable: v })} />
           </div>
+          {(t.notes || t.sourceUrl) && (
+            <div className="col-span-2 space-y-1.5 rounded-md border p-3">
+              <div className="text-sm font-medium">
+                From {t.source ?? "Muse"}
+                {t.contentKind ? ` · ${t.contentKind}` : ""}
+              </div>
+              {t.notes && (
+                <p className="whitespace-pre-line text-xs text-muted-foreground">{t.notes}</p>
+              )}
+              {t.sourceUrl && (
+                <a
+                  href={t.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs font-medium text-primary underline"
+                >
+                  Open on {t.source ?? "the site"}
+                </a>
+              )}
+            </div>
+          )}
           {t.splittable && (
             <div className="col-span-2 space-y-1.5">
               <Label>Minimum chunk (min)</Label>
@@ -195,7 +216,10 @@ export function TaskDialog({ initial, onClose }: { initial: Task | null; onClose
               variant="ghost"
               className="mr-auto text-destructive"
               onClick={() => {
-                if (!window.confirm(`Delete "${t.title}"? Its planned study blocks are removed too.`)) return;
+                if (
+                  !window.confirm(`Delete "${t.title}"? Its planned study blocks are removed too.`)
+                )
+                  return;
                 del(t.id);
                 onClose();
               }}
