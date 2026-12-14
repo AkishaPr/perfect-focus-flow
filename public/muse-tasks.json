@@ -1,11 +1,82 @@
 {
-  "_note": "GitHub sync file for Perfect Focus Flow. Muse updates this file in the repo; the app (including the Electron launcher) fetches it from GitHub on startup and every 15 minutes, merging only new events/tasks/marks/mistakes (dedup: sourceId when present, else title+date / paper+date). Theory/revision tasks carry askHomework so the app asks about homework when they are finished. Only events/tasks/marks/mistakes are read. Seed refreshed Mon 14 Dec 2026. Updated 2026-12-14 teacher-sites watcher: added Maths Phase 2 Paper 17 mark (26.5/100) + review task; ap.lk not checked (no saved sign-in); not yet pushed - muse-tasks.json not on repo main / sync not merged. Updated 2026-12-14: ap.lk signed in via device browser; added Paper 08 + Full Paper 15 tasks (both close 20 Dec). Paper 07 results not released; marking schemes in December class PDFs.",
+  "_note": "GitHub sync file for Perfect Focus Flow. Muse updates this file in the repo; the app (including the Electron launcher) fetches it from GitHub on startup and every 15 minutes, merging only new events/tasks/marks/mistakes (dedup: sourceId when present, else title+date / paper+date). Theory/revision tasks carry askHomework so the app asks about homework when they are finished. Only events/tasks/marks/mistakes are read. Seed refreshed Mon 14 Dec 2026. Updated 2026-12-14 teacher-sites watcher: added Maths Phase 2 Paper 17 mark (26.5/100) + review task; ap.lk not checked (no saved sign-in); not yet pushed - muse-tasks.json not on repo main / sync not merged. Updated 2026-12-14: ap.lk signed in via device browser; added Paper 08 + Full Paper 15 tasks (both close 20 Dec). Paper 07 results not released; marking schemes in December class PDFs. Updated 2026-12-14 analysis: Paper 06 corrected to 39.13/100 from marked sheet; Phase 2 Paper 17 per-question analysis logged as mistakes + redo tasks.",
   "version": 2,
   "events": [],
   "goals": [],
   "blocks": [],
   "sessions": [],
-  "mistakes": [],
+  "mistakes": [
+    {
+      "id": "84830e83-f713-42dc-9b35-1f70bf0768df",
+      "subject": "physics",
+      "topic": "Refractive index - travelling microscope (Paper 06 Q03)",
+      "date": "2026-11-22",
+      "marksLost": 8,
+      "cause": "concept",
+      "paperName": "S1 Main Paper 06",
+      "note": "Scored 2, weakest question. Redo practical structured method."
+    },
+    {
+      "id": "1ba7747e-9526-44e5-b768-058114ffa871",
+      "subject": "physics",
+      "topic": "Simple pendulum - determining g (Paper 06 Q02)",
+      "date": "2026-11-22",
+      "marksLost": 6,
+      "cause": "concept",
+      "paperName": "S1 Main Paper 06",
+      "note": "Scored 4. Practical structured weakness."
+    },
+    {
+      "id": "7b32140f-49ec-4d1b-a58c-0a3a6ae0e90d",
+      "subject": "physics",
+      "topic": "Rotational motion essay (Paper 06 Q05)",
+      "date": "2026-11-22",
+      "marksLost": 16,
+      "cause": "concept",
+      "paperName": "S1 Main Paper 06",
+      "note": "14/30. Angular momentum of discs."
+    },
+    {
+      "id": "fd065c20-4e37-41f7-9a5a-e7bdecc0a411",
+      "subject": "physics",
+      "topic": "Prism optics essay (Paper 06 Q06)",
+      "date": "2026-11-22",
+      "marksLost": 16,
+      "cause": "concept",
+      "paperName": "S1 Main Paper 06",
+      "note": "14/30."
+    },
+    {
+      "id": "1a9b0aae-03e2-4849-b82a-4045b80f72d0",
+      "subject": "maths",
+      "topic": "Dynamics - wedge/normal reaction/friction (Phase 2 Paper 17 Q4)",
+      "date": "2026-11-30",
+      "marksLost": 20,
+      "cause": "concept",
+      "paperName": "2027 Phase 2 - Paper 17",
+      "note": "5/25, final answer crossed out. Weakest short question."
+    },
+    {
+      "id": "d425f624-f454-412f-b134-9fef9b3badcf",
+      "subject": "maths",
+      "topic": "Structured vectors + forces (Phase 2 Paper 17 Q12)",
+      "date": "2026-11-30",
+      "marksLost": 10.5,
+      "cause": "concept",
+      "paperName": "2027 Phase 2 - Paper 17",
+      "note": "45/150 (30%). Short vectors were 20/25 - long-question method/stamina is the issue."
+    },
+    {
+      "id": "494a2cc8-e0ed-4a14-9b89-e69d5299f820",
+      "subject": "maths",
+      "topic": "Trigonometry / inverse trig equations (Phase 2 Paper 17 Q13)",
+      "date": "2026-11-30",
+      "marksLost": 10,
+      "cause": "concept",
+      "paperName": "2027 Phase 2 - Paper 17",
+      "note": "50/150 (33%)."
+    }
+  ],
   "tasks": [
     {
       "id": "b7599054-74bd-4bb3-8a71-5e089a7b8d36",
@@ -106,6 +177,82 @@
       "contentKind": "paper",
       "askHomework": false,
       "notes": "In progress on ap.lk, open Sun 13 Dec to Sun 20 Dec, MCQ & Essay."
+    },
+    {
+      "id": "dfa1a9c1-659b-48e5-aa3c-87b4738e6c39",
+      "title": "Delete old Paper 06 mark 46/100 - corrected is 39.13",
+      "subject": "physics",
+      "topic": "S1 Main Paper 06 correction",
+      "type": "paper",
+      "estimateMin": 5,
+      "deadline": "2026-12-15",
+      "importance": 5,
+      "splittable": false,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-14T09:25:00.000Z",
+      "source": "Muse analysis",
+      "contentKind": "paper",
+      "askHomework": false,
+      "notes": "ap.lk marked sheet shows 39.13/100 (MCQ 26, Essay 13.13). Delete the old 46 entry in Progress so averages are right; corrected entry synced separately."
+    },
+    {
+      "id": "b842121d-8a0b-4d5c-94fa-1e875d76d29a",
+      "title": "Redo Paper 06 practical structured Q02+Q03 timed",
+      "subject": "physics",
+      "topic": "Practical structured questions",
+      "type": "revision",
+      "estimateMin": 60,
+      "deadline": "2026-12-18",
+      "importance": 4,
+      "splittable": false,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-14T09:25:00.000Z",
+      "source": "Muse analysis",
+      "contentKind": "revision",
+      "askHomework": false,
+      "notes": "Simple pendulum g (4) and refractive index travelling microscope (2) were weakest. Redo against marking scheme, timed."
+    },
+    {
+      "id": "017ce868-7135-4144-8bf6-fa36a44b690d",
+      "title": "Dynamics drill - wedge, normal reaction, friction",
+      "subject": "maths",
+      "topic": "Dynamics",
+      "type": "revision",
+      "estimateMin": 60,
+      "deadline": "2026-12-17",
+      "importance": 5,
+      "splittable": false,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-14T09:25:00.000Z",
+      "source": "Muse analysis",
+      "contentKind": "revision",
+      "askHomework": false,
+      "notes": "Phase 2 Paper 17 Q4 was 5/25. Drill this type, then redo Q4 timed."
+    },
+    {
+      "id": "ecfd1bfc-ce7b-4c8b-b9be-2ab60d1d9a0e",
+      "title": "Redo Phase 2 Paper 17 structured vectors + trig timed",
+      "subject": "maths",
+      "topic": "Structured vectors/trigonometry",
+      "type": "paper",
+      "estimateMin": 90,
+      "deadline": "2026-12-19",
+      "importance": 4,
+      "splittable": true,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-14T09:25:00.000Z",
+      "source": "Muse analysis",
+      "contentKind": "paper",
+      "askHomework": false,
+      "notes": "Q12 vectors 45/150, Q13 trig 50/150. Redo both against marking scheme, timed, log where marks stop."
     }
   ],
   "marks": [
@@ -133,6 +280,21 @@
       "sourceId": "mandapapandithage:phase2-paper-17",
       "sourceUrl": "https://mandapapandithage.lk/studentProgressReport",
       "analysis": "26.5/100, rank 160, class average 37.9%. Above her 24.0% average across 6 papers and near her best (27), but 11.4 points below class average. Marked sheet uploaded 13 Dec; next action: review it, log the main mistakes by topic/cause, redo the weakest question type timed."
+    },
+    {
+      "id": "8fc97a94-3da5-4922-a75e-c3627cf546c4",
+      "subject": "physics",
+      "paperName": "S1 Main Paper 06 (corrected)",
+      "date": "2026-11-22",
+      "score": 39.13,
+      "max": 100,
+      "sourceId": "ap-lk:s1-main-paper-06-corrected",
+      "sourceUrl": "https://ap.lk/papers",
+      "mcqScore": 26,
+      "essayScore": 13.13,
+      "rank": "717/5555",
+      "classAverage": 23.4,
+      "analysis": "CORRECTED from ap.lk marked sheet (delete the old 46/100 entry): total 39.13/100 (S), MCQ 26/50, Essay 13.13/50 (raw per-question 9+4+2+9.5+14+14=52.5, scaled /4). Island rank 717/5555, centre rank 17, class average 23.4, Z +1.20, top 11.5%, site-estimated A/L 67.4 (B band). Well above class average despite S grade. Weakest: Q03 refractive index/travelling microscope (2) and Q02 simple pendulum g (4) - practical/structured questions are the leak, not essay choice (Q05 rotational 14/30, Q06 prism 14/30). Next: redo practical structured questions timed."
     }
   ]
 }
