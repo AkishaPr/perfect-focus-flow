@@ -380,6 +380,27 @@
       "contentKind": "revision",
       "askHomework": false,
       "notes": "Paper 19 self-reported weakest topics: relative acceleration, limits, differential maths."
+    },
+    {
+      "id": "263f08ee-b166-4596-bc16-96d13b70edee",
+      "title": "Watch සාපේක්ෂ ත්වරණය - Day 2 recording (Relative acceleration)",
+      "subject": "maths",
+      "topic": "Relative acceleration - Day 2",
+      "type": "chapter",
+      "estimateMin": 120,
+      "deadline": "2026-12-18",
+      "importance": 4,
+      "splittable": true,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-15T18:00:00.000Z",
+      "source": "mandapapandithage.lk",
+      "sourceUrl": "https://mandapapandithage.lk/contentAccess",
+      "sourceId": "mandapapandithage:content:2026-12-15:sapeksha-thvaranaya-day2-recording",
+      "contentKind": "theory",
+      "askHomework": true,
+      "notes": "New recording added 15 Dec 2026: සාපේක්ෂ ත්වරණය - Day 2 (2026/12/15), December third-week recording. Watch: https://vimeo.com/1147373720?share=copy&fl=sv&fe=ci - directly relevant: relative acceleration was a costliest topic in Paper 19 (sat 15 Dec, submitted, marked sheet not yet uploaded)."
     }
   ],
   "marks": [
