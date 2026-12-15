@@ -75,6 +75,36 @@
       "cause": "concept",
       "paperName": "2027 Phase 2 - Paper 17",
       "note": "50/150 (33%)."
+    },
+    {
+      "id": "6ce06760-39f2-4f7f-8854-b6144e1395c6",
+      "subject": "maths",
+      "topic": "Relative acceleration (Phase 2 Paper 19)",
+      "date": "2026-12-15",
+      "marksLost": 10,
+      "cause": "concept",
+      "paperName": "2027 Phase 2 - Paper 19",
+      "note": "Self-reported costliest topics after sitting Paper 19 on 15 Dec; confirm exact marks when marked sheet arrives."
+    },
+    {
+      "id": "a14070cc-08ad-4e59-b5c6-e798d1cb1858",
+      "subject": "maths",
+      "topic": "Limits (Phase 2 Paper 19)",
+      "date": "2026-12-15",
+      "marksLost": 10,
+      "cause": "concept",
+      "paperName": "2027 Phase 2 - Paper 19",
+      "note": "Self-reported costliest topics after sitting Paper 19 on 15 Dec; confirm exact marks when marked sheet arrives."
+    },
+    {
+      "id": "95c92c47-7858-4bee-a505-06281f5f36ed",
+      "subject": "maths",
+      "topic": "Differential equations / differential calculus (Phase 2 Paper 19)",
+      "date": "2026-12-15",
+      "marksLost": 10,
+      "cause": "concept",
+      "paperName": "2027 Phase 2 - Paper 19",
+      "note": "Self-reported costliest topics after sitting Paper 19 on 15 Dec; confirm exact marks when marked sheet arrives."
     }
   ],
   "tasks": [
@@ -293,6 +323,63 @@
       "contentKind": "revision",
       "askHomework": true,
       "notes": "After Day 01 catch-up. Paper 19 sat 15 Dec."
+    },
+    {
+      "id": "d43c9528-1d32-481f-97a2-cd2d4433f684",
+      "title": "Relative acceleration drill + redo Paper 19 question",
+      "subject": "maths",
+      "topic": "Relative acceleration",
+      "type": "revision",
+      "estimateMin": 60,
+      "deadline": "2026-12-18",
+      "importance": 5,
+      "splittable": true,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-15T15:59:00.000Z",
+      "source": "Muse analysis",
+      "contentKind": "revision",
+      "askHomework": false,
+      "notes": "Paper 19 self-reported weakest topics: relative acceleration, limits, differential maths."
+    },
+    {
+      "id": "ec5dc2aa-b3aa-4ad4-85d5-b83f8e410a40",
+      "title": "Limits drill - standard forms timed",
+      "subject": "maths",
+      "topic": "Limits",
+      "type": "revision",
+      "estimateMin": 60,
+      "deadline": "2026-12-18",
+      "importance": 5,
+      "splittable": true,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-15T15:59:00.000Z",
+      "source": "Muse analysis",
+      "contentKind": "revision",
+      "askHomework": false,
+      "notes": "Paper 19 self-reported weakest topics: relative acceleration, limits, differential maths."
+    },
+    {
+      "id": "f252161a-ff68-4470-a9ae-fcbc3a8069a1",
+      "title": "Differential equations drill + redo Paper 19 question",
+      "subject": "maths",
+      "topic": "Differential equations",
+      "type": "revision",
+      "estimateMin": 60,
+      "deadline": "2026-12-19",
+      "importance": 5,
+      "splittable": true,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-15T15:59:00.000Z",
+      "source": "Muse analysis",
+      "contentKind": "revision",
+      "askHomework": false,
+      "notes": "Paper 19 self-reported weakest topics: relative acceleration, limits, differential maths."
     }
   ],
   "marks": [
