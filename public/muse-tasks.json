@@ -1,5 +1,5 @@
 {
-  "_note": "GitHub sync file for Perfect Focus Flow. Muse updates this file in the repo; the app (including the Electron launcher) fetches it from GitHub on startup and every 15 minutes, merging only new events/tasks/marks/mistakes (dedup: sourceId when present, else title+date / paper+date). Theory/revision tasks carry askHomework so the app asks about homework when they are finished. Only events/tasks/marks/mistakes are read. Seed refreshed Mon 14 Dec 2026. Updated 2026-12-14 teacher-sites watcher: added Maths Phase 2 Paper 17 mark (26.5/100) + review task; ap.lk not checked (no saved sign-in); not yet pushed - muse-tasks.json not on repo main / sync not merged. Updated 2026-12-14: ap.lk signed in via device browser; added Paper 08 + Full Paper 15 tasks (both close 20 Dec). Paper 07 results not released; marking schemes in December class PDFs. Updated 2026-12-14 analysis: Paper 06 corrected to 39.13/100 from marked sheet; Phase 2 Paper 17 per-question analysis logged as mistakes + redo tasks. Automated data pushes via scoped token enabled 2026-12-15. Updated 2026-12-18 11:30 watcher: added Maths Revision Paper 15 task (slots 18/20/22 Dec); Zoom link for today's Theory SM Extra + Revision SM added to those task notes; ap.lk sign-in failed in watcher browser so Physics unverified this run. Updated 2026-12-18 12:17 Colombo at Akeesha's request: added Physics revision task (now), Lenses Q40-59 attempt task, and Homework Discussion event 19:30; Maths Revision Paper 15 task already present for 15:00-16:30 slot.",
+  "_note": "GitHub sync file for Perfect Focus Flow. Muse updates this file in the repo; the app (including the Electron launcher) fetches it from GitHub on startup and every 15 minutes, merging only new events/tasks/marks/mistakes (dedup: sourceId when present, else title+date / paper+date). Theory/revision tasks carry askHomework so the app asks about homework when they are finished. Only events/tasks/marks/mistakes are read. Seed refreshed Mon 14 Dec 2026. Updated 2026-12-14 teacher-sites watcher: added Maths Phase 2 Paper 17 mark (26.5/100) + review task; ap.lk not checked (no saved sign-in); not yet pushed - muse-tasks.json not on repo main / sync not merged. Updated 2026-12-14: ap.lk signed in via device browser; added Paper 08 + Full Paper 15 tasks (both close 20 Dec). Paper 07 results not released; marking schemes in December class PDFs. Updated 2026-12-14 analysis: Paper 06 corrected to 39.13/100 from marked sheet; Phase 2 Paper 17 per-question analysis logged as mistakes + redo tasks. Automated data pushes via scoped token enabled 2026-12-15. Updated 2026-12-18 11:30 watcher: added Maths Revision Paper 15 task (slots 18/20/22 Dec); Zoom link for today's Theory SM Extra + Revision SM added to those task notes; ap.lk sign-in failed in watcher browser so Physics unverified this run. Updated 2026-12-18 12:17 Colombo at Akeesha's request: added Physics revision task (now), Lenses Q40-59 attempt task, and Homework Discussion event 19:30; Maths Revision Paper 15 task already present for 15:00-16:30 slot. Updated 2026-12-18 23:30 watcher: Maths Revision Paper 15 submitted 17:16 (marked sheet pending); added Theory SM 19 Dec task, Bo Ankanaya Day 2 recording task, Pure Full Paper 8 task for 20 Dec 8:30 slot; Paper 18/19 marked still not uploaded; ap.lk sign-in still blocked so Physics unverified.",
   "version": 2,
   "events": [
     {
@@ -476,7 +476,7 @@
       "sourceId": "mandapapandithage:online-paper:2027-revision-paper-15",
       "contentKind": "paper",
       "askHomework": false,
-      "notes": "New on site 18 Dec check. Slots: 18 Dec 8:30-10:00 (ended) and 15:00-16:30; also 20 Dec 8:30-10:00 / 15:00-16:30 / 20:00-22:00 and 22 Dec 8:30-10:00. No submission recorded yet. Sit timed in one slot, then log mark when marked sheet arrives."
+      "notes": "SUBMITTED 18 Dec: started 15:44, writing ended 16:55, file '15 rev.pdf' submitted 17:16 (late). Marked sheet not uploaded yet at 23:30 check. Log mark + mistakes when marked sheet arrives."
     },
     {
       "id": "036fd2f1-1620-426b-8753-ef1687c7782b",
@@ -517,6 +517,69 @@
       "contentKind": "homework",
       "askHomework": false,
       "notes": "Try Q40-59 + problems before Homework Discussion Fri 18 Dec 19:30 Zoom with Lahiru sir. Suggested slot 18:00-19:15 after Maths Revision Paper 15 (15:00-16:30), with dinner. Recording Sat 19 Dec 23:00 on AP.LK. Source @AP2027T post 3641."
+    },
+    {
+      "subject": "maths",
+      "importance": 4,
+      "splittable": true,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-18T18:00:00.000Z",
+      "source": "mandapapandithage.lk",
+      "id": "5ff6baef-2e1e-4b48-8ec5-75ed019ac07b",
+      "title": "2027 Theory SM (2026/12/19) - attend/watch",
+      "topic": "Theory SM",
+      "type": "chapter",
+      "estimateMin": 120,
+      "deadline": "2026-12-19",
+      "sourceUrl": "https://mandapapandithage.lk/contentAccess",
+      "sourceId": "mandapapandithage:content:2026-12-19:theory-sm",
+      "contentKind": "theory",
+      "askHomework": true,
+      "notes": "On mandapapandithage.lk contentAccess: Upcoming Class scheduled 19 Dec 2026, added 18 Dec, Zoom link coming soon, no time shown yet. Check site for link/time before class; app will ask about homework after."
+    },
+    {
+      "subject": "maths",
+      "importance": 4,
+      "splittable": true,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-18T18:00:00.000Z",
+      "source": "mandapapandithage.lk",
+      "id": "a66b334d-f61c-485d-b804-a5a7ebb12f57",
+      "title": "Watch බෝ අංකනය (රාමු සැකිලි) - Day 2 recording",
+      "topic": "Framework notation - Day 2",
+      "type": "chapter",
+      "estimateMin": 120,
+      "deadline": "2026-12-21",
+      "sourceUrl": "https://mandapapandithage.lk/contentAccess",
+      "sourceId": "mandapapandithage:content:2026-12-18:bo-ankanaya-day2-recording",
+      "contentKind": "theory",
+      "askHomework": true,
+      "notes": "December third-week recording dated 18 Dec 2026, added 17 Dec on mandapapandithage.lk (listed twice). Watch: https://youtu.be/lpLq0N7KX0A"
+    },
+    {
+      "subject": "maths",
+      "importance": 4,
+      "splittable": false,
+      "minChunkMin": 60,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-18T18:00:00.000Z",
+      "source": "mandapapandithage.lk",
+      "id": "b01c7718-3f91-4651-8efc-cad52bed1c1e",
+      "title": "2027 Pure - Full Paper 8 - timed attempt (20 Dec slot)",
+      "topic": "Pure Full Paper 8",
+      "type": "paper",
+      "estimateMin": 180,
+      "deadline": "2026-12-20",
+      "sourceUrl": "https://mandapapandithage.lk/onlinePaper/exams",
+      "sourceId": "mandapapandithage:online-paper:2027-pure-full-paper-8",
+      "contentKind": "paper",
+      "askHomework": false,
+      "notes": "Not submitted in 14/15/18 Dec slots. Remaining slot shown 20 Dec 2026 8:30-11:40 AM Scheduled on mandapapandithage.lk. Sit timed then; no result yet."
     }
   ],
   "marks": [
