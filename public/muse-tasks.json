@@ -1,7 +1,20 @@
 {
-  "_note": "GitHub sync file for Perfect Focus Flow. Muse updates this file in the repo; the app (including the Electron launcher) fetches it from GitHub on startup and every 15 minutes, merging only new events/tasks/marks/mistakes (dedup: sourceId when present, else title+date / paper+date). Theory/revision tasks carry askHomework so the app asks about homework when they are finished. Only events/tasks/marks/mistakes are read. Seed refreshed Mon 14 Dec 2026. Updated 2026-12-14 teacher-sites watcher: added Maths Phase 2 Paper 17 mark (26.5/100) + review task; ap.lk not checked (no saved sign-in); not yet pushed - muse-tasks.json not on repo main / sync not merged. Updated 2026-12-14: ap.lk signed in via device browser; added Paper 08 + Full Paper 15 tasks (both close 20 Dec). Paper 07 results not released; marking schemes in December class PDFs. Updated 2026-12-14 analysis: Paper 06 corrected to 39.13/100 from marked sheet; Phase 2 Paper 17 per-question analysis logged as mistakes + redo tasks. Automated data pushes via scoped token enabled 2026-12-15. Updated 2026-12-18 11:30 watcher: added Maths Revision Paper 15 task (slots 18/20/22 Dec); Zoom link for today's Theory SM Extra + Revision SM added to those task notes; ap.lk sign-in failed in watcher browser so Physics unverified this run.",
+  "_note": "GitHub sync file for Perfect Focus Flow. Muse updates this file in the repo; the app (including the Electron launcher) fetches it from GitHub on startup and every 15 minutes, merging only new events/tasks/marks/mistakes (dedup: sourceId when present, else title+date / paper+date). Theory/revision tasks carry askHomework so the app asks about homework when they are finished. Only events/tasks/marks/mistakes are read. Seed refreshed Mon 14 Dec 2026. Updated 2026-12-14 teacher-sites watcher: added Maths Phase 2 Paper 17 mark (26.5/100) + review task; ap.lk not checked (no saved sign-in); not yet pushed - muse-tasks.json not on repo main / sync not merged. Updated 2026-12-14: ap.lk signed in via device browser; added Paper 08 + Full Paper 15 tasks (both close 20 Dec). Paper 07 results not released; marking schemes in December class PDFs. Updated 2026-12-14 analysis: Paper 06 corrected to 39.13/100 from marked sheet; Phase 2 Paper 17 per-question analysis logged as mistakes + redo tasks. Automated data pushes via scoped token enabled 2026-12-15. Updated 2026-12-18 11:30 watcher: added Maths Revision Paper 15 task (slots 18/20/22 Dec); Zoom link for today's Theory SM Extra + Revision SM added to those task notes; ap.lk sign-in failed in watcher browser so Physics unverified this run. Updated 2026-12-18 12:17 Colombo at Akeesha's request: added Physics revision task (now), Lenses Q40-59 attempt task, and Homework Discussion event 19:30; Maths Revision Paper 15 task already present for 15:00-16:30 slot.",
   "version": 2,
-  "events": [],
+  "events": [
+    {
+      "id": "8ec0a96d-e93a-4b4e-a293-800d2dad90bb",
+      "title": "Homework Discussion - Light/Lenses Q40-59 (Lahiru sir)",
+      "subject": "physics",
+      "kind": "class",
+      "mode": "online",
+      "date": "2026-12-18",
+      "start": "19:30",
+      "end": "21:00",
+      "recurrence": "none",
+      "weekday": 5
+    }
+  ],
   "goals": [],
   "blocks": [],
   "sessions": [],
@@ -464,6 +477,46 @@
       "contentKind": "paper",
       "askHomework": false,
       "notes": "New on site 18 Dec check. Slots: 18 Dec 8:30-10:00 (ended) and 15:00-16:30; also 20 Dec 8:30-10:00 / 15:00-16:30 / 20:00-22:00 and 22 Dec 8:30-10:00. No submission recorded yet. Sit timed in one slot, then log mark when marked sheet arrives."
+    },
+    {
+      "id": "036fd2f1-1620-426b-8753-ef1687c7782b",
+      "title": "Physics revision session - Fri 18 Dec",
+      "subject": "physics",
+      "topic": "Physics revision",
+      "type": "revision",
+      "estimateMin": 120,
+      "deadline": "2026-12-18",
+      "importance": 4,
+      "splittable": true,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-18T06:47:00.000Z",
+      "source": "Akeesha (WhatsApp)",
+      "sourceId": "user:2026-12-18:physics-revision",
+      "contentKind": "revision",
+      "askHomework": true,
+      "notes": "Akeesha said at 12:17 Colombo on Fri 18 Dec she is doing Physics revision now, before Combined Maths Revision Paper 15 at 15:00-16:30. Finish by about 14:30, break, then Maths paper."
+    },
+    {
+      "id": "f7054eab-53ad-4b41-b269-47fdfa6519a3",
+      "title": "Attempt Lenses Tute Q40-59 before Homework Discussion",
+      "subject": "physics",
+      "topic": "Light - Lenses",
+      "type": "homework",
+      "estimateMin": 60,
+      "deadline": "2026-12-18",
+      "importance": 4,
+      "splittable": true,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-18T06:47:00.000Z",
+      "source": "Telegram @AP2027T",
+      "sourceId": "telegram:AP2027T:3641:q40-59-attempt",
+      "contentKind": "homework",
+      "askHomework": false,
+      "notes": "Try Q40-59 + problems before Homework Discussion Fri 18 Dec 19:30 Zoom with Lahiru sir. Suggested slot 18:00-19:15 after Maths Revision Paper 15 (15:00-16:30), with dinner. Recording Sat 19 Dec 23:00 on AP.LK. Source @AP2027T post 3641."
     }
   ],
   "marks": [
