@@ -408,7 +408,7 @@
     },
     {
       "id": "263f08ee-b166-4596-bc16-96d13b70edee",
-      "title": "Watch සාපේක්ෂ ත්වරණය - Day 2 recording (Relative acceleration)",
+      "title": "Watch \u0dc3\u0dcf\u0db4\u0dda\u0d9a\u0dca\u0dc2 \u0dad\u0dca\u0dc0\u0dbb\u0dab\u0dba - Day 2 recording (Relative acceleration)",
       "subject": "maths",
       "topic": "Relative acceleration - Day 2",
       "type": "chapter",
@@ -425,7 +425,7 @@
       "sourceId": "mandapapandithage:content:2026-12-15:sapeksha-thvaranaya-day2-recording",
       "contentKind": "theory",
       "askHomework": true,
-      "notes": "New recording added 15 Dec 2026: සාපේක්ෂ ත්වරණය - Day 2 (2026/12/15), December third-week recording. Watch: https://vimeo.com/1147373720?share=copy&fl=sv&fe=ci - directly relevant: relative acceleration was a costliest topic in Paper 19 (sat 15 Dec, submitted, marked sheet not yet uploaded)."
+      "notes": "New recording added 15 Dec 2026: \u0dc3\u0dcf\u0db4\u0dda\u0d9a\u0dca\u0dc2 \u0dad\u0dca\u0dc0\u0dbb\u0dab\u0dba - Day 2 (2026/12/15), December third-week recording. Watch: https://vimeo.com/1147373720?share=copy&fl=sv&fe=ci - directly relevant: relative acceleration was a costliest topic in Paper 19 (sat 15 Dec, submitted, marked sheet not yet uploaded)."
     },
     {
       "id": "5da7a965-f8a2-4b2f-a1e2-61684825e9cf",
@@ -561,7 +561,7 @@
       "createdAt": "2026-12-18T18:00:00.000Z",
       "source": "mandapapandithage.lk",
       "id": "a66b334d-f61c-485d-b804-a5a7ebb12f57",
-      "title": "Watch බෝ අංකනය (රාමු සැකිලි) - Day 2 recording",
+      "title": "Watch \u0db6\u0ddd \u0d85\u0d82\u0d9a\u0db1\u0dba (\u0dbb\u0dcf\u0db8\u0dd4 \u0dc3\u0dd0\u0d9a\u0dd2\u0dbd\u0dd2) - Day 2 recording",
       "topic": "Framework notation - Day 2",
       "type": "chapter",
       "estimateMin": 120,
@@ -634,6 +634,26 @@
       "contentKind": "paper",
       "askHomework": false,
       "notes": "New on mandapapandithage.lk onlinePaper/exams (checked 19 Dec 11:30): 'Year End paper', 2027 A/L Paper, Scheduled Sun 20 Dec 2026 13:00-16:10, no other slots shown. CLASH: Physics Theory Light - Human Eye also runs 20 Dec 13:00-17:30, and Pure Full Paper 8 is that morning 8:30-11:40 - decide which to sit live / catch up on recording. No result yet."
+    },
+    {
+      "id": "b999d2d2-9b32-4e48-af33-77a8fa090e68",
+      "title": "Full Paper 15 - attempt + UPLOAD essay by 23:59 tonight",
+      "subject": "physics",
+      "topic": "Full Paper 15",
+      "type": "paper",
+      "estimateMin": 180,
+      "deadline": "2026-12-19",
+      "importance": 5,
+      "splittable": false,
+      "minChunkMin": 60,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-19T06:30:00.000Z",
+      "source": "ap.lk",
+      "sourceId": "ap-lk:full-paper-15-upload-19dec",
+      "contentKind": "paper",
+      "askHomework": false,
+      "notes": "Essay upload closes Sat 19 Dec 23:59 (not Sunday). Suggested 18:30-21:30 after Human Eye theory 13:00-17:30, upload straight after."
     }
   ],
   "marks": [
