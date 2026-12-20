@@ -1,5 +1,5 @@
 {
-  "_note": "GitHub sync file for Perfect Focus Flow. Muse updates this file in the repo; the app (including the Electron launcher) fetches it from GitHub on startup and every 15 minutes, merging only new events/tasks/marks/mistakes (dedup: sourceId when present, else title+date / paper+date). Theory/revision tasks carry askHomework so the app asks about homework when they are finished. Only events/tasks/marks/mistakes are read. Seed refreshed Mon 14 Dec 2026. Updated 2026-12-14 teacher-sites watcher: added Maths Phase 2 Paper 17 mark (26.5/100) + review task; ap.lk not checked (no saved sign-in); not yet pushed - muse-tasks.json not on repo main / sync not merged. Updated 2026-12-14: ap.lk signed in via device browser; added Paper 08 + Full Paper 15 tasks (both close 20 Dec). Paper 07 results not released; marking schemes in December class PDFs. Updated 2026-12-14 analysis: Paper 06 corrected to 39.13/100 from marked sheet; Phase 2 Paper 17 per-question analysis logged as mistakes + redo tasks. Automated data pushes via scoped token enabled 2026-12-15. Updated 2026-12-18 11:30 watcher: added Maths Revision Paper 15 task (slots 18/20/22 Dec); Zoom link for today's Theory SM Extra + Revision SM added to those task notes; ap.lk sign-in failed in watcher browser so Physics unverified this run. Updated 2026-12-18 12:17 Colombo at Akeesha's request: added Physics revision task (now), Lenses Q40-59 attempt task, and Homework Discussion event 19:30; Maths Revision Paper 15 task already present for 15:00-16:30 slot. Updated 2026-12-18 23:30 watcher: Maths Revision Paper 15 submitted 17:16 (marked sheet pending); added Theory SM 19 Dec task, Bo Ankanaya Day 2 recording task, Pure Full Paper 8 task for 20 Dec 8:30 slot; Paper 18/19 marked still not uploaded; ap.lk sign-in still blocked so Physics unverified. Updated 2026-12-19 11:30 watcher: Maths Theory SM today now has Zoom link https://us06web.zoom.us/j/85251513044 (still no time shown); new 'Year End paper' scheduled 20 Dec 13:00-16:10 (clashes with Human Eye theory 13:00-17:30) added as task; Revision Paper 15 / Phase 2 Papers 18+19 marked sheets still not uploaded, progress unchanged; ap.lk sign-in still blocked so Physics unverified (Paper 07 result, Full Paper 15 upload closing 19 Dec 23:59, Main Paper 08 unchecked).",
+  "_note": "GitHub sync file for Perfect Focus Flow. Muse updates this file in the repo; the app (including the Electron launcher) fetches it from GitHub on startup and every 15 minutes, merging only new events/tasks/marks/mistakes (dedup: sourceId when present, else title+date / paper+date). Theory/revision tasks carry askHomework so the app asks about homework when they are finished. Only events/tasks/marks/mistakes are read. Seed refreshed Mon 14 Dec 2026. Updated 2026-12-14 teacher-sites watcher: added Maths Phase 2 Paper 17 mark (26.5/100) + review task; ap.lk not checked (no saved sign-in); not yet pushed - muse-tasks.json not on repo main / sync not merged. Updated 2026-12-14: ap.lk signed in via device browser; added Paper 08 + Full Paper 15 tasks (both close 20 Dec). Paper 07 results not released; marking schemes in December class PDFs. Updated 2026-12-14 analysis: Paper 06 corrected to 39.13/100 from marked sheet; Phase 2 Paper 17 per-question analysis logged as mistakes + redo tasks. Automated data pushes via scoped token enabled 2026-12-15. Updated 2026-12-18 11:30 watcher: added Maths Revision Paper 15 task (slots 18/20/22 Dec); Zoom link for today's Theory SM Extra + Revision SM added to those task notes; ap.lk sign-in failed in watcher browser so Physics unverified this run. Updated 2026-12-18 12:17 Colombo at Akeesha's request: added Physics revision task (now), Lenses Q40-59 attempt task, and Homework Discussion event 19:30; Maths Revision Paper 15 task already present for 15:00-16:30 slot. Updated 2026-12-18 23:30 watcher: Maths Revision Paper 15 submitted 17:16 (marked sheet pending); added Theory SM 19 Dec task, Bo Ankanaya Day 2 recording task, Pure Full Paper 8 task for 20 Dec 8:30 slot; Paper 18/19 marked still not uploaded; ap.lk sign-in still blocked so Physics unverified. Updated 2026-12-19 11:30 watcher: Maths Theory SM today now has Zoom link https://us06web.zoom.us/j/85251513044 (still no time shown); new 'Year End paper' scheduled 20 Dec 13:00-16:10 (clashes with Human Eye theory 13:00-17:30) added as task; Revision Paper 15 / Phase 2 Papers 18+19 marked sheets still not uploaded, progress unchanged; ap.lk sign-in still blocked so Physics unverified (Paper 07 result, Full Paper 15 upload closing 19 Dec 23:59, Main Paper 08 unchecked). Updated 2026-12-20 11:30 watcher: Maths Phase 2 Paper 18 marked sheet uploaded 20 Dec 05:22 - 30.0/100, rank 172, class avg 37.0 (best Maths paper yet); mark + mistakes + redo task added. Revision Paper 15 and Phase 2 Paper 19 marked sheets still not uploaded; Pure Full Paper 8 not started in 20 Dec 08:30-11:40 slot (road trip), Year End paper scheduled 20 Dec 13:00-16:10; ap.lk sign-in still blocked so Physics unverified.",
   "version": 2,
   "events": [
     {
@@ -130,6 +130,36 @@
       "cause": "concept",
       "paperName": "2027 Phase 2 - Paper 19",
       "note": "Self-reported costliest topics after sitting Paper 19 on 15 Dec; confirm exact marks when marked sheet arrives."
+    },
+    {
+      "id": "caf7bf51-2b58-4626-b81b-e5ff3f8308c6",
+      "subject": "maths",
+      "topic": "Dynamics - wedge/prism particle equations (Phase 2 Paper 18 Q4)",
+      "date": "2026-12-08",
+      "marksLost": 15,
+      "cause": "concept",
+      "paperName": "2027 Phase 2 - Paper 18",
+      "note": "10/25. Particle equations of motion on wedge faces marked wrong, no final result. Dynamics also weakest in Paper 17 (5/25) - recurring leak."
+    },
+    {
+      "id": "722eb9be-3b35-4ed0-8695-304325a952e6",
+      "subject": "maths",
+      "topic": "Trigonometry structured - identities/sine rule/equations (Phase 2 Paper 18 Q13)",
+      "date": "2026-12-08",
+      "marksLost": 10.5,
+      "cause": "concept",
+      "paperName": "2027 Phase 2 - Paper 18",
+      "note": "45/150 (30%), weakest structured question again (Paper 17 trig 50/150). Sine-rule part left incomplete, trig-equation algebra crossed out."
+    },
+    {
+      "id": "7bff398d-9a3d-46ba-b452-57c4b36717c2",
+      "subject": "maths",
+      "topic": "Projectiles - tan(theta) quadratic algebra (Phase 2 Paper 18 Q3)",
+      "date": "2026-12-08",
+      "marksLost": 15,
+      "cause": "careless",
+      "paperName": "2027 Phase 2 - Paper 18",
+      "note": "10/25. Setup credited, then sign/arithmetic slip forming 99tan^2-240tan+139=0 and sum-of-roots working crossed; left incomplete."
     }
   ],
   "tasks": [
@@ -675,6 +705,27 @@
       "contentKind": "theory",
       "askHomework": true,
       "notes": "December third-week recording dated 19 Dec 2026, added 18 Dec on mandapapandithage.lk; live class was Sat 19 Dec 07:30-12:00. Watch: https://www.youtube.com/live/eZ2g3t8XlR0 . Deadline set 22 Dec (road trip 19-20 Dec)."
+    },
+    {
+      "id": "980b1c1a-8a12-4877-b9ee-be37c4b1051f",
+      "title": "Redo Paper 18 Q4 wedge dynamics + Q13 trig timed",
+      "subject": "maths",
+      "topic": "Wedge dynamics + trigonometry",
+      "type": "revision",
+      "estimateMin": 90,
+      "deadline": "2026-12-23",
+      "importance": 5,
+      "splittable": true,
+      "minChunkMin": 30,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-20T06:10:00.000Z",
+      "source": "mandapapandithage.lk",
+      "sourceUrl": "https://mandapapandithage.lk/examHistory",
+      "sourceId": "mandapapandithage:phase2-paper-18-review",
+      "contentKind": "revision",
+      "askHomework": false,
+      "notes": "Paper 18 marked sheet uploaded 20 Dec: 30.0/100, rank 172, class avg 37.0 - best Maths paper yet. Weakest: Q13 trig 45/150 and Q4 wedge dynamics 10/25 (dynamics weak in Paper 17 too). Redo both against the marking scheme (downloads, 17 Dec), timed, finish the final part of each."
     }
   ],
   "marks": [
@@ -717,6 +768,19 @@
       "rank": "717/5555",
       "classAverage": 23.4,
       "analysis": "CORRECTED from ap.lk marked sheet (delete the old 46/100 entry): total 39.13/100 (S), MCQ 26/50, Essay 13.13/50 (raw per-question 9+4+2+9.5+14+14=52.5, scaled /4). Island rank 717/5555, centre rank 17, class average 23.4, Z +1.20, top 11.5%, site-estimated A/L 67.4 (B band). Well above class average despite S grade. Weakest: Q03 refractive index/travelling microscope (2) and Q02 simple pendulum g (4) - practical/structured questions are the leak, not essay choice (Q05 rotational 14/30, Q06 prism 14/30). Next: redo practical structured questions timed."
+    },
+    {
+      "id": "2d6909fc-7b3b-448e-8363-c8b0fcf4efdc",
+      "subject": "maths",
+      "paperName": "2027 Phase 2 - Paper 18",
+      "date": "2026-12-08",
+      "score": 30.0,
+      "max": 100,
+      "rank": "172",
+      "classAverage": 37.0,
+      "sourceId": "mandapapandithage:phase2-paper-18",
+      "sourceUrl": "https://mandapapandithage.lk/studentProgressReport",
+      "analysis": "30.0/100, rank 172, class average 37.0% - best Maths paper yet (up from Paper 17's 26.5, previous best 27), average across 7 papers now 24.9%, but still 7 points below class average. Recomputed from marked sheet: short Q1 collision 15/25, Q2 modulus 10/25, Q3 projectiles 10/25, Q4 wedge dynamics 10/25, Q9 polynomials 20/25 (=65); structured Q11 quadratics/polynomials 90/150, Q12 vectors/statics 100/150, Q13 trigonometry 45/150 (=235); total 300/1000 = 30.0%. Improved: structured vectors/statics jumped to 100/150 (Paper 17 vectors 45/150) and polynomials strong. Weakest: trigonometry 45/150 again, wedge dynamics 10/25 (dynamics was also weakest in Paper 17), and several answers stop before the final part. Next: redo Q4 wedge dynamics and Q13 trig timed, and practise finishing the last part of structured questions."
     }
   ]
 }
