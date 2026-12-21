@@ -24,8 +24,9 @@ import type {
  * v2 added `settings.examDate`, `settings.targets` and the `mistakes` collection. All are additive:
  * a v1 backup loads fine and gets defaults. The bump exists so a v2 backup is refused by a v1 app
  * (which would otherwise silently drop the new data) instead of losing it unnoticed.
+ * v3 added `settings.notifications` (smart notification preferences), same reasoning.
  */
-export const STORE_VERSION = 2;
+export const STORE_VERSION = 3;
 
 export const defaultSettings = (): Settings => ({
   timezone: "Asia/Colombo",
@@ -48,6 +49,15 @@ export const defaultSettings = (): Settings => ({
   weakTopics: [],
   examDate: "2027-08-03",
   targets: { maths: 78, physics: 78, ict: 85 },
+  notifications: {
+    enabled: true,
+    classAlerts: true,
+    cutoffAlerts: true,
+    digest: true,
+    classLeadMin: [30, 5],
+    cutoffEveningHour: 20,
+    quietHoursEnabled: true,
+  },
 });
 
 const emptyData = (): StoreData => ({

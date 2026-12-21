@@ -41,6 +41,23 @@ export interface Weights {
   carryOver: number;
 }
 
+export interface NotificationSettings {
+  /** Master switch for the smart notification system. */
+  enabled: boolean;
+  /** Class/paper alerts before the start time. */
+  classAlerts: boolean;
+  /** Upload-cutoff alerts (evening before + 2 hours before a deadline). */
+  cutoffAlerts: boolean;
+  /** One morning digest at wake time. */
+  digest: boolean;
+  /** Minutes before a class/paper to alert, e.g. [30, 5]. */
+  classLeadMin: number[];
+  /** Hour (0-23, previous day) for the evening-before cutoff alert. */
+  cutoffEveningHour: number;
+  /** Nothing fires between sleep and wake; cutoff alerts defer to wake. */
+  quietHoursEnabled: boolean;
+}
+
 export interface Settings {
   timezone: string;
   wake: string;
@@ -57,6 +74,8 @@ export interface Settings {
   examDate: string;
   /** Mark the user is aiming for in each subject, as a percentage (0–100). */
   targets: Record<Subject, number>;
+  /** Smart notifications (class/cutoff alerts + morning digest). App-open only. */
+  notifications: NotificationSettings;
 }
 
 export interface CalEvent {

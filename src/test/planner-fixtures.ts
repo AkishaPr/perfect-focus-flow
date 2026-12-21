@@ -19,6 +19,15 @@ export const makeSettings = (over: Partial<Settings> = {}): Settings => ({
   weakTopics: [],
   examDate: "2027-08-03",
   targets: { maths: 78, physics: 78, ict: 85 },
+  notifications: {
+    enabled: true,
+    classAlerts: true,
+    cutoffAlerts: true,
+    digest: true,
+    classLeadMin: [30, 5],
+    cutoffEveningHour: 20,
+    quietHoursEnabled: true,
+  },
   ...over,
 });
 
