@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Celebrations } from "@/components/Celebrations";
 import { HomeworkPrompt } from "@/components/HomeworkPrompt";
+import { NotificationCenter } from "@/components/NotificationCenter";
 import { PopoutHost } from "@/components/TimerPopout";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -176,6 +177,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <PopoutHost />
               <Celebrations />
               <HomeworkPrompt />
+              <NotificationCenter />
             </>
           ) : (
             // Saved data loads in a blink, so the text waits 200ms before showing: no flash on a fast load.

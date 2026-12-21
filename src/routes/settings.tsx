@@ -3,6 +3,12 @@ import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { Download, Plus, Trash2, Upload } from "lucide-react";
 import { PageHeader } from "@/components/AppShell";
+import {
+  notificationPermission,
+  requestNotificationPermission,
+  sendTestNotification,
+  type PermissionState,
+} from "@/components/NotificationCenter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -79,6 +85,7 @@ function SettingsPage() {
   const soundOn = useSoundEnabled();
   const [pending, setPending] = useState<StoreData | null>(null);
   const [pendingNotes, setPendingNotes] = useState<string[]>([]);
+  const [permission, setPermission] = useState<PermissionState>(() => notificationPermission());
   const [weak, setWeak] = useState<{ subject: Subject; topic: string }>({
     subject: "maths",
     topic: "",
@@ -385,6 +392,132 @@ function SettingsPage() {
               Add
             </Button>
           </form>
+        </Section>
+
+        <Section title="Notifications">
+          <p className="mb-4 text-sm text-muted-foreground">
+            Smart alerts while the app is open: classes and papers before they start, upload cutoffs
+            the evening before and 2 hours before (a date-only deadline counts as 11:59 PM that
+            day), and one morning digest at wake time. Nothing fires during quiet hours or a focus
+            session, except the last class warning and final cutoff alert. Notifications cannot
+            reach a fully closed app or your phone — there is no server behind this app.
+          </p>
+          {(() => {
+            const n = settings.notifications;
+            const setN = (patch: Partial<typeof n>) =>
+              update({ notifications: { ...n, ...patch } });
+            const toggle = (
+              id: string,
+              label: string,
+              hint: string,
+              checked: boolean,
+              onChange: (v: boolean) => void,
+            ) => (
+              <div className="flex items-start justify-between gap-4 py-2">
+                <div>
+                  <Label htmlFor={id} className="text-sm font-medium">
+                    {label}
+                  </Label>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>
+                </div>
+                <Switch id={id} checked={checked} onCheckedChange={onChange} />
+              </div>
+            );
+            return (
+              <>
+                {toggle(
+                  "notif-enabled",
+                  "Smart notifications",
+                  "Master switch for everything below.",
+                  n.enabled,
+                  (v) => setN({ enabled: v }),
+                )}
+                {toggle(
+                  "notif-class",
+                  "Class & paper alerts",
+                  "Before each class or paper session starts.",
+                  n.classAlerts,
+                  (v) => setN({ classAlerts: v }),
+                )}
+                {toggle(
+                  "notif-cutoff",
+                  "Upload cutoff alerts",
+                  "Evening before, then again 2 hours before the deadline.",
+                  n.cutoffAlerts,
+                  (v) => setN({ cutoffAlerts: v }),
+                )}
+                {toggle(
+                  "notif-digest",
+                  "Morning digest",
+                  "One note at wake time: today's classes and due tasks.",
+                  n.digest,
+                  (v) => setN({ digest: v }),
+                )}
+                {toggle(
+                  "notif-quiet",
+                  "Quiet hours",
+                  `Silent from sleep (${settings.sleep}) to wake (${settings.wake}); cutoff alerts wait until wake.`,
+                  n.quietHoursEnabled,
+                  (v) => setN({ quietHoursEnabled: v }),
+                )}
+                <div className="mt-3 grid grid-cols-2 gap-4 border-t pt-4">
+                  <Field label="Class alerts (min before, comma separated)">
+                    <Input
+                      value={n.classLeadMin.join(", ")}
+                      onChange={(e) => {
+                        const leads = e.target.value
+                          .split(",")
+                          .map((x) => Math.round(Number(x.trim())))
+                          .filter((x) => Number.isFinite(x) && x > 0 && x <= 1440);
+                        if (leads.length > 0)
+                          setN({ classLeadMin: [...new Set(leads)].sort((a, b) => b - a) });
+                      }}
+                    />
+                  </Field>
+                  <Field label="Cutoff evening alert (hour, day before)">
+                    <Input
+                      type="number"
+                      min={0}
+                      max={23}
+                      value={n.cutoffEveningHour}
+                      onChange={(e) =>
+                        setN({
+                          cutoffEveningHour: Math.min(
+                            23,
+                            Math.max(0, Math.round(Number(e.target.value) || 0)),
+                          ),
+                        })
+                      }
+                    />
+                  </Field>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
+                  <span className="text-xs text-muted-foreground">
+                    System notifications:{" "}
+                    {permission === "unsupported"
+                      ? "not supported in this browser"
+                      : permission === "granted"
+                        ? "allowed"
+                        : permission === "denied"
+                          ? "blocked in browser settings (in-app alerts still show)"
+                          : "not enabled yet"}
+                  </span>
+                  {permission === "default" && (
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={async () => setPermission(await requestNotificationPermission())}
+                    >
+                      Enable system notifications
+                    </Button>
+                  )}
+                  <Button variant="secondary" size="sm" onClick={sendTestNotification}>
+                    Send test
+                  </Button>
+                </div>
+              </>
+            );
+          })()}
         </Section>
 
         <Section title="Backup">

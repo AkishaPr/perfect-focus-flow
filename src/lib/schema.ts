@@ -318,6 +318,49 @@ export function sanitizeStoreData(
     out["weakTopics"] = w.items;
     drop("weakTopics", w.dropped);
   }
+  // Notifications: repair field by field like weights/targets. A backup from
+  // before v3 has no notifications at all and simply gets the defaults.
+  const rn = isObj(rs["notifications"]) ? rs["notifications"] : {};
+  const notifications: Record<string, unknown> = {};
+  for (const k of [
+    "enabled",
+    "classAlerts",
+    "cutoffAlerts",
+    "digest",
+    "quietHoursEnabled",
+  ] as const) {
+    const r = z.boolean().safeParse(rn[k]);
+    if (r.success) notifications[k] = r.data;
+    else {
+      notifications[k] = base.settings.notifications[k];
+      if (rn[k] !== undefined)
+        report.repaired.push(`notification setting "${k}" was invalid and was reset`);
+    }
+  }
+  const leads = z
+    .array(
+      z
+        .number()
+        .finite()
+        .positive()
+        .max(24 * 60),
+    )
+    .min(1)
+    .safeParse(rn["classLeadMin"]);
+  if (leads.success) notifications["classLeadMin"] = [...new Set(leads.data)].sort((a, b) => b - a);
+  else {
+    notifications["classLeadMin"] = base.settings.notifications.classLeadMin;
+    if (rn["classLeadMin"] !== undefined)
+      report.repaired.push('notification setting "classLeadMin" was invalid and was reset');
+  }
+  const evening = z.number().int().min(0).max(23).safeParse(rn["cutoffEveningHour"]);
+  if (evening.success) notifications["cutoffEveningHour"] = evening.data;
+  else {
+    notifications["cutoffEveningHour"] = base.settings.notifications.cutoffEveningHour;
+    if (rn["cutoffEveningHour"] !== undefined)
+      report.repaired.push('notification setting "cutoffEveningHour" was invalid and was reset');
+  }
+  out["notifications"] = notifications;
 
   // ---- collections: keep the good entries, count the bad ----
   const events = parseList(raw["events"], eventSchema, { uniqueIds: true });
