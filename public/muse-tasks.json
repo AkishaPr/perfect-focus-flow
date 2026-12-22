@@ -462,7 +462,7 @@
     },
     {
       "id": "263f08ee-b166-4596-bc16-96d13b70edee",
-      "title": "Watch \u0dc3\u0dcf\u0db4\u0dda\u0d9a\u0dca\u0dc2 \u0dad\u0dca\u0dc0\u0dbb\u0dab\u0dba - Day 2 recording (Relative acceleration)",
+      "title": "Watch සාපේක්ෂ ත්වරණය - Day 2 recording (Relative acceleration)",
       "subject": "maths",
       "topic": "Relative acceleration - Day 2",
       "type": "chapter",
@@ -479,7 +479,7 @@
       "sourceId": "mandapapandithage:content:2026-12-15:sapeksha-thvaranaya-day2-recording",
       "contentKind": "theory",
       "askHomework": true,
-      "notes": "New recording added 15 Dec 2026: \u0dc3\u0dcf\u0db4\u0dda\u0d9a\u0dca\u0dc2 \u0dad\u0dca\u0dc0\u0dbb\u0dab\u0dba - Day 2 (2026/12/15), December third-week recording. Watch: https://vimeo.com/1147373720?share=copy&fl=sv&fe=ci - directly relevant: relative acceleration was a costliest topic in Paper 19 (sat 15 Dec, submitted, marked sheet not yet uploaded)."
+      "notes": "New recording added 15 Dec 2026: සාපේක්ෂ ත්වරණය - Day 2 (2026/12/15), December third-week recording. Watch: https://vimeo.com/1147373720?share=copy&fl=sv&fe=ci - directly relevant: relative acceleration was a costliest topic in Paper 19 (sat 15 Dec, submitted, marked sheet not yet uploaded)."
     },
     {
       "id": "5da7a965-f8a2-4b2f-a1e2-61684825e9cf",
@@ -615,7 +615,7 @@
       "createdAt": "2026-12-18T18:00:00.000Z",
       "source": "mandapapandithage.lk",
       "id": "a66b334d-f61c-485d-b804-a5a7ebb12f57",
-      "title": "Watch \u0db6\u0ddd \u0d85\u0d82\u0d9a\u0db1\u0dba (\u0dbb\u0dcf\u0db8\u0dd4 \u0dc3\u0dd0\u0d9a\u0dd2\u0dbd\u0dd2) - Day 2 recording",
+      "title": "Watch බෝ අංකනය (රාමු සැකිලි) - Day 2 recording",
       "topic": "Framework notation - Day 2",
       "type": "chapter",
       "estimateMin": 120,
@@ -719,7 +719,7 @@
       "createdAt": "2026-12-19T18:00:00.000Z",
       "source": "mandapapandithage.lk",
       "id": "46f84194-59b8-457f-87fe-438ffc6bc4e1",
-      "title": "Watch \u0dc3\u0dbb\u0dbd \u0dbb\u0dda\u0d9b\u0dcf\u0dc0 - Day 4 recording (Straight Line)",
+      "title": "Watch සරල රේඛාව - Day 4 recording (Straight Line)",
       "topic": "Straight Line - Day 4",
       "type": "chapter",
       "estimateMin": 240,
@@ -805,6 +805,140 @@
       "sourceId": "mandapapandithage:phase2-paper-18",
       "sourceUrl": "https://mandapapandithage.lk/studentProgressReport",
       "analysis": "30.0/100, rank 172, class average 37.0% - best Maths paper yet (up from Paper 17's 26.5, previous best 27), average across 7 papers now 24.9%, but still 7 points below class average. Recomputed from marked sheet: short Q1 collision 15/25, Q2 modulus 10/25, Q3 projectiles 10/25, Q4 wedge dynamics 10/25, Q9 polynomials 20/25 (=65); structured Q11 quadratics/polynomials 90/150, Q12 vectors/statics 100/150, Q13 trigonometry 45/150 (=235); total 300/1000 = 30.0%. Improved: structured vectors/statics jumped to 100/150 (Paper 17 vectors 45/150) and polynomials strong. Weakest: trigonometry 45/150 again, wedge dynamics 10/25 (dynamics was also weakest in Paper 17), and several answers stop before the final part. Next: redo Q4 wedge dynamics and Q13 trig timed, and practise finishing the last part of structured questions."
+    }
+  ],
+  "lessonStats": [
+    {
+      "id": "ccc9f765-ff48-4d08-a020-a0ee6db3ce93",
+      "subject": "maths",
+      "lesson": "ගැටීම් සහ ගම්‍යතාව",
+      "lessonEn": "Collisions and momentum",
+      "paperName": "Phase 2 Paper 17",
+      "date": "2026-11-30",
+      "question": "Q1",
+      "marksAvailable": 25,
+      "marksScored": 25,
+      "attempted": true
+    },
+    {
+      "id": "1af0212d-7d5f-48f9-8366-0e8db79b8b92",
+      "subject": "maths",
+      "lesson": "ශ්‍රිත",
+      "lessonEn": "Functions",
+      "paperName": "Phase 2 Paper 17",
+      "date": "2026-11-30",
+      "question": "Q2",
+      "marksAvailable": 25,
+      "marksScored": 15,
+      "attempted": true
+    },
+    {
+      "id": "5790d970-9545-4ae2-993f-fb9edea2a51a",
+      "subject": "maths",
+      "lesson": "ප්‍රක්ෂේපණ",
+      "lessonEn": "Projectiles",
+      "paperName": "Phase 2 Paper 17",
+      "date": "2026-11-30",
+      "question": "Q3",
+      "marksAvailable": 25,
+      "marksScored": 20,
+      "attempted": true
+    },
+    {
+      "id": "86c5dde5-f5a7-4399-b369-af1ae8c325e3",
+      "subject": "maths",
+      "lesson": "ගතිකය",
+      "lessonEn": "Dynamics",
+      "paperName": "Phase 2 Paper 17",
+      "date": "2026-11-30",
+      "question": "Q4",
+      "marksAvailable": 25,
+      "marksScored": 5,
+      "attempted": true
+    },
+    {
+      "id": "822bd312-b8c7-4101-adc3-e41a8f0f8921",
+      "subject": "maths",
+      "lesson": "දෛශික",
+      "lessonEn": "Vectors",
+      "paperName": "Phase 2 Paper 17",
+      "date": "2026-11-30",
+      "question": "Q5",
+      "marksAvailable": 25,
+      "marksScored": 20,
+      "attempted": true
+    },
+    {
+      "id": "114fb1b3-4f95-411f-85b8-c2bdfccb9bb4",
+      "subject": "maths",
+      "lesson": "බහුපද",
+      "lessonEn": "Polynomials",
+      "paperName": "Phase 2 Paper 17",
+      "date": "2026-11-30",
+      "question": "Q11",
+      "marksAvailable": 150,
+      "marksScored": 85,
+      "attempted": true
+    },
+    {
+      "id": "d2fe1968-9bac-4e2f-a012-089099d3e508",
+      "subject": "maths",
+      "lesson": "දෛශික",
+      "lessonEn": "Vectors",
+      "paperName": "Phase 2 Paper 17",
+      "date": "2026-11-30",
+      "question": "Q12",
+      "marksAvailable": 150,
+      "marksScored": 45,
+      "attempted": true
+    },
+    {
+      "id": "6ae47b88-f7f1-48c5-b018-b7e137881777",
+      "subject": "maths",
+      "lesson": "ත්‍රිකෝණමිතිය",
+      "lessonEn": "Trigonometry",
+      "paperName": "Phase 2 Paper 17",
+      "date": "2026-11-30",
+      "question": "Q13",
+      "marksAvailable": 150,
+      "marksScored": 50,
+      "attempted": true
+    },
+    {
+      "id": "469ff3fa-bbef-4ae6-8810-384e97175874",
+      "subject": "maths",
+      "lesson": "ගතිකය",
+      "lessonEn": "Dynamics",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q4",
+      "marksAvailable": 25,
+      "marksScored": 10,
+      "attempted": true
+    },
+    {
+      "id": "c7b677ee-aa94-4765-a6f2-1f1ed2e32bd9",
+      "subject": "maths",
+      "lesson": "දෛශික",
+      "lessonEn": "Vectors",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q12",
+      "marksAvailable": 150,
+      "marksScored": 100,
+      "attempted": true
+    },
+    {
+      "id": "936b7162-5e3f-4054-a0cd-6066ed8e5225",
+      "subject": "maths",
+      "lesson": "ත්‍රිකෝණමිතිය",
+      "lessonEn": "Trigonometry",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q13",
+      "marksAvailable": 150,
+      "marksScored": 45,
+      "attempted": true
     }
   ]
 }
