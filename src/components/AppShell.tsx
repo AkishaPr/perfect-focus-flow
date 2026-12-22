@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
+  BarChart3,
   CalendarDays,
   CheckSquare,
   Gauge,
@@ -30,6 +31,7 @@ const NAV = [
   { to: "/goals", label: "Goals", icon: Target },
   { to: "/focus", label: "Focus", icon: Timer },
   { to: "/progress", label: "Progress", icon: Gauge },
+  { to: "/lessons", label: "Lessons", icon: BarChart3 },
 ] as const;
 const SETTINGS_ITEM = { to: "/settings", label: "Settings", icon: Settings } as const;
 const MOBILE_NAV = [...NAV, SETTINGS_ITEM] as const;
@@ -190,7 +192,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-7 border-t bg-sidebar md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-8 border-t bg-sidebar md:hidden"
       >
         {MOBILE_NAV.map(({ to, label, icon: Icon }) => (
           <Link

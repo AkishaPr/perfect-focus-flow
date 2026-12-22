@@ -219,8 +219,8 @@ describe("break days and toggles", () => {
 });
 
 describe("migration: settings.notifications (store v3)", () => {
-  it("is store version 3", () => {
-    expect(STORE_VERSION).toBe(3);
+  it("is store version 4 (v3 added notifications, v4 lessonStats)", () => {
+    expect(STORE_VERSION).toBe(4);
   });
 
   it("a v2 backup without notifications gets defaults, cleanly", () => {

@@ -197,6 +197,25 @@ export interface Mistake {
   note?: string | undefined;
 }
 
+/** Marks available/scored for one question, tagged with its lesson. Synced by Muse per marked paper. */
+export interface LessonStat {
+  id: string;
+  subject: Subject;
+  /** Lesson name in Sinhala, as taught. */
+  lesson: string;
+  /** English lesson name, when known. */
+  lessonEn?: string | undefined;
+  paperName: string;
+  /** The day the paper was sat, "yyyy-MM-dd". */
+  date: string;
+  /** Question label on the paper, e.g. "Q13". */
+  question: string;
+  marksAvailable: number;
+  marksScored: number;
+  /** False when the question was available but not attempted (avoidance signal). */
+  attempted: boolean;
+}
+
 export interface StoreData {
   version: number;
   settings: Settings;
@@ -207,4 +226,5 @@ export interface StoreData {
   sessions: Session[];
   marks: PaperMark[];
   mistakes: Mistake[];
+  lessonStats: LessonStat[];
 }

@@ -51,7 +51,7 @@ const mark = (over: Partial<PaperMark> = {}): PaperMark => ({
   ...over,
 });
 
-const emptyExisting = (): MuseSyncExisting => ({ events: [], tasks: [], marks: [], mistakes: [] });
+const emptyExisting = (): MuseSyncExisting => ({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [] });
 
 describe("pickNewMuseItems", () => {
   it("adds new events, tasks and marks", () => {
@@ -127,16 +127,16 @@ describe("parseMuseSyncFile", () => {
   });
 
   it("returns empty collections for a missing file shape", () => {
-    expect(parseMuseSyncFile(null)).toEqual({ events: [], tasks: [], marks: [], mistakes: [] });
-    expect(parseMuseSyncFile("nope")).toEqual({ events: [], tasks: [], marks: [], mistakes: [] });
-    expect(parseMuseSyncFile({})).toEqual({ events: [], tasks: [], marks: [], mistakes: [] });
+    expect(parseMuseSyncFile(null)).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [] });
+    expect(parseMuseSyncFile("nope")).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [] });
+    expect(parseMuseSyncFile({})).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [] });
   });
 });
 
 describe("counts", () => {
   it("totals correctly", () => {
     expect(totalSynced(emptySyncCounts())).toBe(0);
-    expect(totalSynced({ events: 2, tasks: 1, marks: 1, mistakes: 1 })).toBe(5);
+    expect(totalSynced({ events: 2, tasks: 1, marks: 1, mistakes: 1, lessonStats: 0 })).toBe(5);
   });
 });
 

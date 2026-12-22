@@ -7,6 +7,7 @@ import {
   TASK_TYPES,
   type CalEvent,
   type Goal,
+  type LessonStat,
   type Mistake,
   type PaperMark,
   type PlanBlock,
@@ -145,6 +146,22 @@ export const mistakeSchema = z.object({
   note: z.string().optional(),
 });
 
+export const lessonStatSchema = z
+  .object({
+    id,
+    subject,
+    lesson: z.string().refine((t) => t.trim().length > 0, "Lesson is empty"),
+    lessonEn: z.string().optional(),
+    paperName: z.string().min(1),
+    date: dateStr,
+    question: z.string().min(1),
+    marksAvailable: z.number().finite().positive(),
+    marksScored: nonNeg,
+    attempted: z.boolean(),
+  })
+  .refine((s) => s.marksScored <= s.marksAvailable, "scored exceeds available")
+  .refine((s) => s.attempted || s.marksScored === 0, "unattempted question cannot score");
+
 const windowSchema = z
   .object({ day: z.number().int().min(0).max(6), start: timeStr, end: timeStr })
   .refine((w) => toMin(w.end) > toMin(w.start), "window must end after it starts");
@@ -180,6 +197,7 @@ export const DATA_KEYS = [
   "sessions",
   "marks",
   "mistakes",
+  "lessonStats",
 ] as const;
 
 export interface MigrationReport {
@@ -370,6 +388,7 @@ export function sanitizeStoreData(
   const sessions = parseList(raw["sessions"], sessionSchema, { uniqueIds: true });
   const marks = parseList(raw["marks"], markSchema, { uniqueIds: true });
   const mistakes = parseList(raw["mistakes"], mistakeSchema, { uniqueIds: true });
+  const lessonStats = parseList(raw["lessonStats"], lessonStatSchema, { uniqueIds: true });
   drop("events", events.dropped);
   drop("tasks", tasks.dropped);
   drop("goals", goals.dropped);
@@ -377,6 +396,7 @@ export function sanitizeStoreData(
   drop("sessions", sessions.dropped);
   drop("marks", marks.dropped);
   drop("mistakes", mistakes.dropped);
+  drop("lessonStats", lessonStats.dropped);
 
   // A task pointing at a goal that no longer exists would show a blank goal picker: clear the link.
   // (Blocks/sessions for deleted tasks are deliberately kept: they are study history.)
@@ -406,6 +426,7 @@ export function sanitizeStoreData(
     sessions: sessions.items as unknown as Session[],
     marks: marks.items as unknown as PaperMark[],
     mistakes: mistakes.items as unknown as Mistake[],
+    lessonStats: lessonStats.items as unknown as LessonStat[],
   };
   return { data, report };
 }
