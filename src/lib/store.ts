@@ -12,6 +12,7 @@ import { describeReport, isCleanReport, sanitizeStoreData, type MigrationReport 
 import type {
   CalEvent,
   Goal,
+  LessonStat,
   Mistake,
   PaperMark,
   PlanBlock,
@@ -25,8 +26,9 @@ import type {
  * a v1 backup loads fine and gets defaults. The bump exists so a v2 backup is refused by a v1 app
  * (which would otherwise silently drop the new data) instead of losing it unnoticed.
  * v3 added `settings.notifications` (smart notification preferences), same reasoning.
+ * v4 added the `lessonStats` collection (per-question lesson marks), same reasoning.
  */
-export const STORE_VERSION = 3;
+export const STORE_VERSION = 4;
 
 export const defaultSettings = (): Settings => ({
   timezone: "Asia/Colombo",
@@ -70,6 +72,7 @@ const emptyData = (): StoreData => ({
   sessions: [],
   marks: [],
   mistakes: [],
+  lessonStats: [],
 });
 
 /**
@@ -115,6 +118,9 @@ interface Actions {
   /** Log a mistake from a paper. The planner reads recent ones to find weak topics. */
   upsertMistake: (m: Mistake) => void;
   deleteMistake: (id: string) => void;
+  /** Per-question lesson marks synced by Muse; read by the Lesson Strength tab. */
+  upsertLessonStat: (s: LessonStat) => void;
+  deleteLessonStat: (id: string) => void;
   /** Stage 7: apply the user's choices for missed work (carry over, skip, defer, done). */
   resolveMissed: (decisions: Decision[], now?: Date) => void;
 }
@@ -305,6 +311,9 @@ export const useStore = create<StoreData & Actions>()(
       deleteMark: (id) => set((s) => ({ marks: s.marks.filter((x) => x.id !== id) })),
       upsertMistake: (m) => set((s) => ({ mistakes: upsert(s.mistakes, m) })),
       deleteMistake: (id) => set((s) => ({ mistakes: s.mistakes.filter((x) => x.id !== id) })),
+      upsertLessonStat: (s2) => set((s) => ({ lessonStats: upsert(s.lessonStats, s2) })),
+      deleteLessonStat: (id) =>
+        set((s) => ({ lessonStats: s.lessonStats.filter((x) => x.id !== id) })),
       resolveMissed: (decisions, now) =>
         set((s) => resolveMissedState(s, decisions, now ?? new Date())),
     }),
@@ -350,6 +359,7 @@ export function exportData(): StoreData {
     sessions: s.sessions,
     marks: s.marks,
     mistakes: s.mistakes,
+    lessonStats: s.lessonStats,
   };
 }
 
