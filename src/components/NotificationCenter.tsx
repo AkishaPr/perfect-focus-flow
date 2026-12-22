@@ -60,21 +60,39 @@ function saveSent(sent: Record<string, number>) {
   }
 }
 
-function deliver(n: DueNotification) {
-  const hidden = typeof document !== "undefined" && document.hidden;
-  if (hidden && notificationPermission() === "granted") {
+/**
+ * OS notification first, whenever permission is granted — visible or hidden.
+ * The old rule (OS only when document.hidden) meant the Settings test, and any
+ * alert arriving while she was looking at the app, always became an in-app
+ * toast, so Windows notifications appeared to never work. The toast is now
+ * only the fallback for no permission / unsupported / constructor failure.
+ * Note: on Windows, Electron still needs a Start Menu shortcut whose
+ * AppUserModelID matches app.setAppUserModelId() in the main process, or
+ * Windows silently drops the toast — see docs/electron-windows-notifications.md.
+ */
+export function deliver(n: DueNotification) {
+  if (notificationPermission() === "granted") {
     try {
-      const os = new Notification(n.title, { body: n.body, tag: n.id });
+      const os = new Notification(n.title, {
+        body: n.body,
+        tag: n.id,
+        requireInteraction: n.priority === "high",
+      });
       os.onclick = () => {
         window.focus();
         if (n.url) window.open(n.url, "_blank", "noopener");
         os.close();
       };
+      os.onerror = () => toastFallback(n);
       return;
     } catch {
       /* fall through to the toast */
     }
   }
+  toastFallback(n);
+}
+
+function toastFallback(n: DueNotification) {
   toast(n.title, {
     description: n.body,
     duration: n.priority === "high" ? 20_000 : 10_000,
