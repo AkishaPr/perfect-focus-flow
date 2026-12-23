@@ -1,5 +1,5 @@
 {
-  "_note": "GitHub sync file for Perfect Focus Flow. Muse updates this file in the repo; the app (including the Electron launcher) fetches it from GitHub on startup and every 15 minutes, merging only new events/tasks/marks/mistakes (dedup: sourceId when present, else title+date / paper+date). Theory/revision tasks carry askHomework so the app asks about homework when they are finished. Only events/tasks/marks/mistakes are read. Seed refreshed Mon 14 Dec 2026. Updated 2026-12-14 teacher-sites watcher: added Maths Phase 2 Paper 17 mark (26.5/100) + review task; ap.lk not checked (no saved sign-in); not yet pushed - muse-tasks.json not on repo main / sync not merged. Updated 2026-12-14: ap.lk signed in via device browser; added Paper 08 + Full Paper 15 tasks (both close 20 Dec). Paper 07 results not released; marking schemes in December class PDFs. Updated 2026-12-14 analysis: Paper 06 corrected to 39.13/100 from marked sheet; Phase 2 Paper 17 per-question analysis logged as mistakes + redo tasks. Automated data pushes via scoped token enabled 2026-12-15. Updated 2026-12-18 11:30 watcher: added Maths Revision Paper 15 task (slots 18/20/22 Dec); Zoom link for today's Theory SM Extra + Revision SM added to those task notes; ap.lk sign-in failed in watcher browser so Physics unverified this run. Updated 2026-12-18 12:17 Colombo at Akeesha's request: added Physics revision task (now), Lenses Q40-59 attempt task, and Homework Discussion event 19:30; Maths Revision Paper 15 task already present for 15:00-16:30 slot. Updated 2026-12-18 23:30 watcher: Maths Revision Paper 15 submitted 17:16 (marked sheet pending); added Theory SM 19 Dec task, Bo Ankanaya Day 2 recording task, Pure Full Paper 8 task for 20 Dec 8:30 slot; Paper 18/19 marked still not uploaded; ap.lk sign-in still blocked so Physics unverified. Updated 2026-12-19 11:30 watcher: Maths Theory SM today now has Zoom link https://us06web.zoom.us/j/85251513044 (still no time shown); new 'Year End paper' scheduled 20 Dec 13:00-16:10 (clashes with Human Eye theory 13:00-17:30) added as task; Revision Paper 15 / Phase 2 Papers 18+19 marked sheets still not uploaded, progress unchanged; ap.lk sign-in still blocked so Physics unverified (Paper 07 result, Full Paper 15 upload closing 19 Dec 23:59, Main Paper 08 unchecked). Updated 2026-12-20 11:30 watcher: Maths Phase 2 Paper 18 marked sheet uploaded 20 Dec 05:22 - 30.0/100, rank 172, class avg 37.0 (best Maths paper yet); mark + mistakes + redo task added. Revision Paper 15 and Phase 2 Paper 19 marked sheets still not uploaded; Pure Full Paper 8 not started in 20 Dec 08:30-11:40 slot (road trip), Year End paper scheduled 20 Dec 13:00-16:10; ap.lk sign-in still blocked so Physics unverified. Updated 2026-12-22 morning: added Main Paper 07 Essay Discussion event Tue 22 Dec 19:00-21:00 Zoom (link via Telegram at the time, @AP2027T 3697); Paper 07 marks not representative (3-hour paper written in 1 hour).",
+  "_note": "GitHub sync file for Perfect Focus Flow. Muse updates this file in the repo; the app (including the Electron launcher) fetches it from GitHub on startup and every 15 minutes, merging only new events/tasks/marks/mistakes (dedup: sourceId when present, else title+date / paper+date). Theory/revision tasks carry askHomework so the app asks about homework when they are finished. Only events/tasks/marks/mistakes are read. Seed refreshed Mon 14 Dec 2026. Updated 2026-12-14 teacher-sites watcher: added Maths Phase 2 Paper 17 mark (26.5/100) + review task; ap.lk not checked (no saved sign-in); not yet pushed - muse-tasks.json not on repo main / sync not merged. Updated 2026-12-14: ap.lk signed in via device browser; added Paper 08 + Full Paper 15 tasks (both close 20 Dec). Paper 07 results not released; marking schemes in December class PDFs. Updated 2026-12-14 analysis: Paper 06 corrected to 39.13/100 from marked sheet; Phase 2 Paper 17 per-question analysis logged as mistakes + redo tasks. Automated data pushes via scoped token enabled 2026-12-15. Updated 2026-12-18 11:30 watcher: added Maths Revision Paper 15 task (slots 18/20/22 Dec); Zoom link for today's Theory SM Extra + Revision SM added to those task notes; ap.lk sign-in failed in watcher browser so Physics unverified this run. Updated 2026-12-18 12:17 Colombo at Akeesha's request: added Physics revision task (now), Lenses Q40-59 attempt task, and Homework Discussion event 19:30; Maths Revision Paper 15 task already present for 15:00-16:30 slot. Updated 2026-12-18 23:30 watcher: Maths Revision Paper 15 submitted 17:16 (marked sheet pending); added Theory SM 19 Dec task, Bo Ankanaya Day 2 recording task, Pure Full Paper 8 task for 20 Dec 8:30 slot; Paper 18/19 marked still not uploaded; ap.lk sign-in still blocked so Physics unverified. Updated 2026-12-19 11:30 watcher: Maths Theory SM today now has Zoom link https://us06web.zoom.us/j/85251513044 (still no time shown); new 'Year End paper' scheduled 20 Dec 13:00-16:10 (clashes with Human Eye theory 13:00-17:30) added as task; Revision Paper 15 / Phase 2 Papers 18+19 marked sheets still not uploaded, progress unchanged; ap.lk sign-in still blocked so Physics unverified (Paper 07 result, Full Paper 15 upload closing 19 Dec 23:59, Main Paper 08 unchecked). Updated 2026-12-20 11:30 watcher: Maths Phase 2 Paper 18 marked sheet uploaded 20 Dec 05:22 - 30.0/100, rank 172, class avg 37.0 (best Maths paper yet); mark + mistakes + redo task added. Revision Paper 15 and Phase 2 Paper 19 marked sheets still not uploaded; Pure Full Paper 8 not started in 20 Dec 08:30-11:40 slot (road trip), Year End paper scheduled 20 Dec 13:00-16:10; ap.lk sign-in still blocked so Physics unverified. Updated 2026-12-22 morning: added Main Paper 07 Essay Discussion event Tue 22 Dec 19:00-21:00 Zoom (link via Telegram at the time, @AP2027T 3697); Paper 07 marks not representative (3-hour paper written in 1 hour). Updated 2026-12-23 11:30 watcher: Paper 18 lessonStats backfill completed from marked sheet + question paper (Q1 collisions 15/25, Q2 inequalities 10/25, Q3 projectiles 10/25, Q9 polynomials 20/25, Q11 polynomials/quadratic 90/150; Q5/Q6/Q7/Q8/Q10 unattempted; attempted sum 300/1000). No new Maths content; Maths task hold respected (no tasks added). ap.lk sign-in still blocked, Physics unverified.",
   "version": 2,
   "events": [
     {
@@ -938,6 +938,126 @@
       "question": "Q13",
       "marksAvailable": 150,
       "marksScored": 45,
+      "attempted": true
+    },
+    {
+      "id": "31701506-dd0b-485d-8e61-0b5095da5f2f",
+      "subject": "maths",
+      "lesson": "ගැටීම් සහ ගම්‍යතාව",
+      "lessonEn": "Collisions and momentum",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q1",
+      "marksAvailable": 25,
+      "marksScored": 15,
+      "attempted": true
+    },
+    {
+      "id": "6a31e05a-2e7e-4fbc-b668-59e5b1bd4e22",
+      "subject": "maths",
+      "lesson": "කුලක, තර්කය සහ අසමානතා",
+      "lessonEn": "Sets, logic and inequalities",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q2",
+      "marksAvailable": 25,
+      "marksScored": 10,
+      "attempted": true
+    },
+    {
+      "id": "484910f1-9bde-4957-87b5-8b2660186d63",
+      "subject": "maths",
+      "lesson": "ප්‍රක්ෂේපණ",
+      "lessonEn": "Projectiles",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q3",
+      "marksAvailable": 25,
+      "marksScored": 10,
+      "attempted": true
+    },
+    {
+      "id": "2820c138-a025-4156-a8e9-8db2075b73a2",
+      "subject": "maths",
+      "lesson": "දෛශික",
+      "lessonEn": "Vectors",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q5",
+      "marksAvailable": 25,
+      "marksScored": 0,
+      "attempted": false
+    },
+    {
+      "id": "0e0d6096-57c4-41b5-b135-ead82a66d7b8",
+      "subject": "maths",
+      "lesson": "පරාවලය",
+      "lessonEn": "Parabola",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q6",
+      "marksAvailable": 25,
+      "marksScored": 0,
+      "attempted": false
+    },
+    {
+      "id": "011d4354-a4c7-4a3f-b2a8-d9f83cd87918",
+      "subject": "maths",
+      "lesson": "සීමා සහ අඛණ්ඩතාව",
+      "lessonEn": "Limits and continuity",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q7",
+      "marksAvailable": 25,
+      "marksScored": 0,
+      "attempted": false
+    },
+    {
+      "id": "22d12cd6-92ed-452b-a042-8d7188d81517",
+      "subject": "maths",
+      "lesson": "ත්‍රිකෝණමිතිය",
+      "lessonEn": "Trigonometry",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q8",
+      "marksAvailable": 25,
+      "marksScored": 0,
+      "attempted": false
+    },
+    {
+      "id": "8206dec5-e95d-452d-b895-b7c6d598d2de",
+      "subject": "maths",
+      "lesson": "බහුපද",
+      "lessonEn": "Polynomials",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q9",
+      "marksAvailable": 25,
+      "marksScored": 20,
+      "attempted": true
+    },
+    {
+      "id": "a6d30563-ce96-458a-ba33-56b076726ab6",
+      "subject": "maths",
+      "lesson": "බලවල සමතුලිතතාව",
+      "lessonEn": "Equilibrium of forces",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q10",
+      "marksAvailable": 25,
+      "marksScored": 0,
+      "attempted": false
+    },
+    {
+      "id": "030f5a7f-fa25-4881-a227-a69adcea1466",
+      "subject": "maths",
+      "lesson": "බහුපද",
+      "lessonEn": "Polynomials",
+      "paperName": "Phase 2 Paper 18",
+      "date": "2026-12-08",
+      "question": "Q11",
+      "marksAvailable": 150,
+      "marksScored": 90,
       "attempted": true
     }
   ]
