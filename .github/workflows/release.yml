@@ -38,8 +38,40 @@ jobs:
       - name: Test
         run: bun x vitest run --exclude src/test/popout.test.ts
 
+      # NITRO_PRESET=node-server is load-bearing: the default
+      # cloudflare-module preset exports a fetch handler and never
+      # listens, so the packaged app hung waiting for its internal
+      # server (v1.0.3, 2026-12-24). Electron spawns this entry as a
+      # Node child process; it must open PORT/HOST itself.
       - name: Build web app
         run: bun run build
+        env:
+          NITRO_PRESET: node-server
+
+      # Smoke-test the exact entry the app will spawn, the same way:
+      # run it, wait for the port, require HTTP 200. A preset
+      # regression fails the release here instead of on her PC.
+      - name: Smoke-test internal server entry
+        shell: pwsh
+        run: |
+          $env:PORT = "4317"
+          $env:HOST = "127.0.0.1"
+          $proc = Start-Process node -ArgumentList ".output/server/index.mjs" -PassThru -NoNewWindow
+          try {
+            $ok = $false
+            foreach ($i in 1..30) {
+              Start-Sleep -Seconds 1
+              if ($proc.HasExited) { throw "Server entry exited early with code $($proc.ExitCode)" }
+              try {
+                $res = Invoke-WebRequest -Uri "http://127.0.0.1:4317/" -UseBasicParsing -TimeoutSec 2
+                if ($res.StatusCode -eq 200) { $ok = $true; break }
+              } catch {}
+            }
+            if (-not $ok) { throw "Server entry did not answer HTTP 200 on 127.0.0.1:4317" }
+            Write-Host "Internal server entry OK (HTTP 200)"
+          } finally {
+            if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
+          }
 
       # electron-updater compares semver, so every release needs a
       # version higher than the last. CI stamps 1.0.<run number>;

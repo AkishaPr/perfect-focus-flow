@@ -22,14 +22,16 @@ if (process.platform === "win32") {
 const fs = require("node:fs");
 const path = require("node:path");
 const net = require("node:net");
-const { pathToFileURL } = require("node:url");
+const { spawn } = require("node:child_process");
 const {
   candidateServerEntries,
   portCandidates,
+  serverChildEnv,
 } = require("./startup-helpers.cjs");
 
 const DEV_URL = "http://localhost:8080";
 let mainWindow;
+let serverProcess;
 
 function logFilePath() {
   return path.join(app.getPath("userData"), "startup.log");
@@ -133,27 +135,54 @@ function serverEntryPath() {
   return found ?? candidates[0];
 }
 
+function stopServer() {
+  if (serverProcess && !serverProcess.killed) {
+    log("Stopping internal server");
+    serverProcess.kill();
+  }
+  serverProcess = undefined;
+}
+
+// The internal server runs as a child process (Electron binary as Node,
+// ELECTRON_RUN_AS_NODE=1), never imported into the main process: its
+// stdout/stderr land in startup.log, an early exit fails startup fast
+// with the real error, and quit can kill it. The entry must be a Nitro
+// node-server build (release workflow sets NITRO_PRESET=node-server);
+// the default cloudflare-module preset exports a fetch handler and
+// never listens, which hung v1.0.3 for 30s then errored (2026-12-24).
 async function startProductionServer() {
   const port = await pickFreePort();
-  log(`Starting internal server on port ${port}`);
-
-  process.env.NODE_ENV = "production";
-  process.env.PORT = String(port);
-  process.env.HOST = "127.0.0.1";
-
   const entry = serverEntryPath();
-  await Promise.race([
-    import(pathToFileURL(entry).href),
-    new Promise((_, reject) =>
-      setTimeout(
-        () => reject(new Error(`Server import timed out: ${entry}`)),
-        30000,
-      ),
-    ),
-  ]);
-  log("Server module imported, waiting for it to listen");
+  log(`Starting internal server on port ${port}: ${entry}`);
 
-  await waitForPort(port);
+  serverProcess = spawn(process.execPath, [entry], {
+    cwd: path.dirname(path.dirname(entry)),
+    env: serverChildEnv(process.env, port),
+    stdio: ["ignore", "pipe", "pipe"],
+    windowsHide: true,
+  });
+  const forward = (chunk) => {
+    for (const line of String(chunk).split(/\r?\n/)) {
+      if (line.trim()) log(`[server] ${line}`);
+    }
+  };
+  serverProcess.stdout.on("data", forward);
+  serverProcess.stderr.on("data", forward);
+
+  const exited = new Promise((_, reject) => {
+    serverProcess.once("error", (error) =>
+      reject(new Error(`Internal server failed to spawn: ${error.message}`)),
+    );
+    serverProcess.once("exit", (code, signal) =>
+      reject(
+        new Error(
+          `Internal server exited before listening (code=${code}, signal=${signal})`,
+        ),
+      ),
+    );
+  });
+
+  await Promise.race([waitForPort(port), exited]);
   log(`Internal server listening on http://127.0.0.1:${port}`);
   return `http://127.0.0.1:${port}`;
 }
@@ -273,6 +302,8 @@ if (!gotSingleInstanceLock) {
     }
     setupAutoUpdate();
   });
+
+  app.on("before-quit", stopServer);
 
   app.on("window-all-closed", () => {
     if (process.platform !== "darwin") app.quit();

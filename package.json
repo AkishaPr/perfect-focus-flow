@@ -13,8 +13,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "electron:dev": "electron .",
-    "electron:pack": "bun run build && electron-builder --win --dir",
-    "electron:dist": "bun run build && electron-builder --win"
+    "electron:pack": "bun run build:electron && electron-builder --win --dir",
+    "electron:dist": "bun run build:electron && electron-builder --win",
+    "build:electron": "NITRO_PRESET=node-server vite build"
   },
   "overrides": {
     "rolldown": "1.2.1"
