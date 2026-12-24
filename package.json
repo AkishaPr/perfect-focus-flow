@@ -101,7 +101,7 @@
     "electron-builder": "^25.1.8"
   },
   "version": "1.0.0",
-  "main": "electron/main.js",
+  "main": "electron/main.cjs",
   "description": "Mission UCSC - Perfect Focus Flow study planner",
   "author": "Akeesha Prabashwara",
   "build": {
