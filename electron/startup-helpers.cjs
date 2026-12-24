@@ -22,4 +22,22 @@ function portCandidates(start = 4317, count = 20) {
   return Array.from({ length: count }, (_, i) => start + i);
 }
 
-module.exports = { candidateServerEntries, portCandidates };
+// Environment for the internal server child process. The server entry
+// MUST be a Nitro node-server build: the default cloudflare-module
+// preset only exports a fetch handler and never listens, so importing
+// or running it leaves the app waiting on a port forever (v1.0.3,
+// 2026-12-24). ELECTRON_RUN_AS_NODE makes the Electron binary run the
+// entry as plain Node in a child process we can log and kill.
+function serverChildEnv(baseEnv, port) {
+  return {
+    ...baseEnv,
+    ELECTRON_RUN_AS_NODE: "1",
+    NODE_ENV: "production",
+    PORT: String(port),
+    HOST: "127.0.0.1",
+    NITRO_PORT: String(port),
+    NITRO_HOST: "127.0.0.1",
+  };
+}
+
+module.exports = { candidateServerEntries, portCandidates, serverChildEnv };
