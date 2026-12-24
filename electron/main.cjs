@@ -2,6 +2,9 @@
 // Committed to the repo 2026-12-24 so releases can be built by GitHub
 // Actions and the installed app can update itself (electron-updater).
 // Before that this file lived only on Akeesha's PC (D:\PFF\pff\electron).
+// .cjs extension is required: package.json has "type": "module", so a
+// .js main entry is treated as ESM and require() crashes at startup
+// (v1.0.1 bug, 2026-12-24).
 const { app, BrowserWindow, Menu, dialog } = require("electron");
 if (process.platform === "win32") {
   // Must match build.appId in package.json and the Start Menu shortcut
