@@ -48,27 +48,42 @@ jobs:
         env:
           NITRO_PRESET: node-server
 
-      # Smoke-test the exact entry the app will spawn, the same way:
-      # run it, wait for the port, require HTTP 200. A preset
-      # regression fails the release here instead of on her PC.
-      - name: Smoke-test internal server entry
+      # Smoke-test the exact entry the app will spawn, from an
+      # isolated copy of .output with no repo node_modules around it
+      # (the packaged layout). HTTP 200 alone is not enough: v1.0.4
+      # listened and answered 200 with the SSR error boundary
+      # ("This page didn't load") because Nitro externalized tslib
+      # into .output/server/node_modules and electron-builder strips
+      # node_modules from `files` — package.json extraResources now
+      # copies the traced node_modules into app.asar.unpacked.
+      # Fail on the error-boundary body or ERR_MODULE_NOT_FOUND.
+      - name: Smoke-test internal server entry (isolated .output)
         shell: pwsh
         run: |
+          $iso = Join-Path $env:RUNNER_TEMP "pff-isolated"
+          if (Test-Path $iso) { Remove-Item $iso -Recurse -Force }
+          New-Item -ItemType Directory -Path $iso | Out-Null
+          Copy-Item ".output" (Join-Path $iso ".output") -Recurse
           $env:PORT = "4317"
           $env:HOST = "127.0.0.1"
-          $proc = Start-Process node -ArgumentList ".output/server/index.mjs" -PassThru -NoNewWindow
+          $log = Join-Path $iso "server.log"
+          $proc = Start-Process node -ArgumentList (Join-Path $iso ".output/server/index.mjs") -PassThru -NoNewWindow -RedirectStandardOutput $log -RedirectStandardError "$log.err"
           try {
-            $ok = $false
+            $body = $null
             foreach ($i in 1..30) {
               Start-Sleep -Seconds 1
               if ($proc.HasExited) { throw "Server entry exited early with code $($proc.ExitCode)" }
               try {
                 $res = Invoke-WebRequest -Uri "http://127.0.0.1:4317/" -UseBasicParsing -TimeoutSec 2
-                if ($res.StatusCode -eq 200) { $ok = $true; break }
+                if ($res.StatusCode -eq 200) { $body = $res.Content; break }
               } catch {}
             }
-            if (-not $ok) { throw "Server entry did not answer HTTP 200 on 127.0.0.1:4317" }
-            Write-Host "Internal server entry OK (HTTP 200)"
+            if (-not $body) { throw "Server entry did not answer HTTP 200 on 127.0.0.1:4317" }
+            if ($body -match "This page didn't load") { throw "SSR error boundary served instead of the app" }
+            Start-Sleep -Seconds 2
+            $out = (Get-Content $log -Raw -ErrorAction SilentlyContinue) + (Get-Content "$log.err" -Raw -ErrorAction SilentlyContinue)
+            if ($out -match "ERR_MODULE_NOT_FOUND") { throw "Server log contains ERR_MODULE_NOT_FOUND: $out" }
+            Write-Host "Internal server entry OK (isolated, real app HTML)"
           } finally {
             if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
           }
@@ -83,6 +98,41 @@ jobs:
           $pkg.version = "1.0.${{ github.run_number }}"
           $pkg | ConvertTo-Json -Depth 20 | Set-Content package.json
           Write-Host "Releasing version $($pkg.version)"
+
+      # Package first and smoke-test the entry from the packaged
+      # layout (win-unpacked/resources/app.asar.unpacked), which is
+      # where electron-builder stripping node_modules bit v1.0.4.
+      - name: Package app (dir) for packaged-layout smoke test
+        run: bun x electron-builder --win --dir
+
+      - name: Smoke-test packaged server entry
+        shell: pwsh
+        run: |
+          $entry = "release/win-unpacked/resources/app.asar.unpacked/.output/server/index.mjs"
+          if (-not (Test-Path $entry)) { throw "Packaged server entry missing: $entry" }
+          $env:PORT = "4318"
+          $env:HOST = "127.0.0.1"
+          $log = Join-Path $env:RUNNER_TEMP "pff-packaged-server.log"
+          $proc = Start-Process node -ArgumentList $entry -PassThru -NoNewWindow -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+          try {
+            $body = $null
+            foreach ($i in 1..30) {
+              Start-Sleep -Seconds 1
+              if ($proc.HasExited) { throw "Packaged server exited early with code $($proc.ExitCode)" }
+              try {
+                $res = Invoke-WebRequest -Uri "http://127.0.0.1:4318/" -UseBasicParsing -TimeoutSec 2
+                if ($res.StatusCode -eq 200) { $body = $res.Content; break }
+              } catch {}
+            }
+            if (-not $body) { throw "Packaged server did not answer HTTP 200 on 127.0.0.1:4318" }
+            if ($body -match "This page didn't load") { throw "Packaged SSR error boundary served instead of the app" }
+            Start-Sleep -Seconds 2
+            $out = (Get-Content $log -Raw -ErrorAction SilentlyContinue) + (Get-Content "$log.err" -Raw -ErrorAction SilentlyContinue)
+            if ($out -match "ERR_MODULE_NOT_FOUND") { throw "Packaged server log contains ERR_MODULE_NOT_FOUND: $out" }
+            Write-Host "Packaged server entry OK (real app HTML)"
+          } finally {
+            if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
+          }
 
       - name: Build and publish installer
         run: bun x electron-builder --win --publish always

@@ -112,6 +112,12 @@
     "asarUnpack": [
       ".output/**"
     ],
+    "extraResources": [
+      {
+        "from": ".output/server/node_modules",
+        "to": "app.asar.unpacked/.output/server/node_modules"
+      }
+    ],
     "files": [
       "electron/**",
       ".output/**",
