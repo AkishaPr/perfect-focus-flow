@@ -1060,5 +1060,128 @@
       "marksScored": 90,
       "attempted": true
     }
+  ],
+  "taskUpdates": [
+    {
+      "id": "68a98a35-c4f9-4747-8ac2-4fdaf7d07e92",
+      "matchSourceId": "mandapapandithage:phase2-paper-17-review",
+      "matchTitle": "Review Maths Phase 2 Paper 17 marked sheet + log mistakes",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "fa8d0a3f-1bad-4655-b84f-38626122eb3f",
+      "matchTitle": "Dynamics drill - wedge, normal reaction, friction",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "91257c21-d5c7-4d3f-98b3-12175570288b",
+      "matchTitle": "Redo Phase 2 Paper 17 structured vectors + trig timed",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "fa64514b-8f44-42f7-810b-fdacbcfca2ac",
+      "matchSourceId": "mandapapandithage:revision-day01-recording",
+      "matchTitle": "Watch Maths Revision Day 01 recording (catch-up)",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "226b8924-2a7a-479e-af42-43893f847940",
+      "matchSourceId": "mandapapandithage:revision-day02-recording",
+      "matchTitle": "Watch Maths Revision Day 02 recording",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "6b43dada-5762-48c3-9ae3-e5ea9632375d",
+      "matchTitle": "Relative acceleration drill + redo Paper 19 question",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "a49e227f-06c5-4506-a787-b62c959a78bc",
+      "matchTitle": "Limits drill - standard forms timed",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "95d33a71-4003-47da-b088-a33479f98775",
+      "matchTitle": "Differential equations drill + redo Paper 19 question",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "ff81dc0b-54b2-4593-952c-0f869429cdb3",
+      "matchSourceId": "mandapapandithage:content:2026-12-15:sapeksha-thvaranaya-day2-recording",
+      "matchTitle": "Watch සාපේක්ෂ ත්වරණය - Day 2 recording (Relative acceleration)",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "36f12a24-1c7b-4658-81bb-0979f41a9d06",
+      "matchSourceId": "mandapapandithage:content:2026-12-18:theory-sm-extra-class",
+      "matchTitle": "2027 Theory SM Extra Class (2026/12/18)",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "c61b8d24-017a-477d-af1b-10a261a5e34e",
+      "matchSourceId": "mandapapandithage:content:2026-12-18:revision-sm",
+      "matchTitle": "2027 Revision SM (2026/12/18)",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "e20fc236-c7c7-4ebb-9919-2321da444ccd",
+      "matchSourceId": "mandapapandithage:online-paper:2027-revision-paper-15",
+      "matchTitle": "2027 Revision - Paper 15 - timed attempt",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "2a083f00-5bec-4bc9-9bbf-35bd3af240bd",
+      "matchSourceId": "mandapapandithage:content:2026-12-19:theory-sm",
+      "matchTitle": "2027 Theory SM (2026/12/19) - attend/watch",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "9ffc0717-84f7-4f34-9000-05077a3543ac",
+      "matchSourceId": "mandapapandithage:content:2026-12-18:bo-ankanaya-day2-recording",
+      "matchTitle": "Watch බෝ අංකනය (රාමු සැකිලි) - Day 2 recording",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "b7c81960-d523-499d-8871-ded0a7e2ea70",
+      "matchSourceId": "mandapapandithage:online-paper:2027-pure-full-paper-8",
+      "matchTitle": "2027 Pure - Full Paper 8 - timed attempt (20 Dec slot)",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "e8f75679-47a7-4152-a357-19e976b9dad9",
+      "matchSourceId": "mandapapandithage:online-paper:year-end-paper-2026-12-20",
+      "matchTitle": "Year End paper - timed attempt (20 Dec 13:00-16:10)",
+      "deadline": "2026-12-28",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "90584a37-1afe-499d-b558-40eaa3d0b4b4",
+      "matchSourceId": "mandapapandithage:content:2026-12-19:sarala-rekhaava-day4-recording",
+      "matchTitle": "Watch සරල රේඛාව - Day 4 recording (Straight Line)",
+      "deadline": "2026-12-29",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    },
+    {
+      "id": "089de68b-99a0-489c-a967-7e45e8f0f6ac",
+      "matchSourceId": "mandapapandithage:phase2-paper-18-review",
+      "matchTitle": "Redo Paper 18 Q4 wedge dynamics + Q13 trig timed",
+      "deadline": "2026-12-30",
+      "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+    }
   ]
 }
