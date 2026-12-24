@@ -9,7 +9,13 @@ import {
   sendTestNotification,
   type PermissionState,
 } from "@/components/NotificationCenter";
+import { sendDailyReportNow } from "@/components/DailyReportScheduler";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import {
+  loadDailyReportConfig,
+  saveDailyReportConfig,
+  type DailyReportConfig,
+} from "@/lib/daily-report";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -78,6 +84,10 @@ function SettingsPage() {
   const settings = useStore((s) => s.settings);
   const update = useStore((s) => s.updateSettings);
   const replaceAll = useStore((s) => s.replaceAll);
+  const [reportConfig, setReportConfig] = useState<DailyReportConfig>(() =>
+    loadDailyReportConfig(),
+  );
+  const [reportSending, setReportSending] = useState(false);
   const mistakes = useStore((s) => s.mistakes);
   const now = useNow();
   const fromMistakes = autoWeakTopics(mistakes, now);
@@ -514,6 +524,102 @@ function SettingsPage() {
                   <Button variant="secondary" size="sm" onClick={sendTestNotification}>
                     Send test
                   </Button>
+                </div>
+              </>
+            );
+          })()}
+        </Section>
+
+        <Section title="Daily report to Muse">
+          <p className="mb-4 text-sm text-muted-foreground">
+            At 3:00 AM the app sends a snapshot of the study day that just ended (tasks,
+            sessions, marks, mistakes, lesson stats) to a <strong>private</strong> GitHub repo
+            so Muse can see your progress. The app must be open or in the background at 3 AM —
+            if it was closed, the report sends on next launch instead. Your token is stored only
+            on this device, is never included in backups, and is sent only to GitHub. Never use
+            a token that can access the public app repo.
+          </p>
+          {(() => {
+            const save = (patch: Partial<DailyReportConfig>) => {
+              const next = { ...reportConfig, ...patch };
+              setReportConfig(next);
+              saveDailyReportConfig(next);
+            };
+            return (
+              <>
+                <div className="flex items-start justify-between gap-4 py-2">
+                  <div>
+                    <Label htmlFor="daily-report-enabled" className="text-sm font-medium">
+                      Send daily report at 3 AM
+                    </Label>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      Catch-up on next launch if the app was closed at 3 AM.
+                    </p>
+                  </div>
+                  <Switch
+                    id="daily-report-enabled"
+                    checked={reportConfig.enabled}
+                    onCheckedChange={(v) => save({ enabled: v })}
+                  />
+                </div>
+                <div className="mt-3 grid grid-cols-2 gap-4">
+                  <Field label="Repo owner">
+                    <Input
+                      value={reportConfig.owner}
+                      onChange={(e) => save({ owner: e.target.value })}
+                    />
+                  </Field>
+                  <Field label="Private repo name">
+                    <Input
+                      value={reportConfig.repo}
+                      onChange={(e) => save({ repo: e.target.value })}
+                    />
+                  </Field>
+                </div>
+                <div className="mt-4">
+                  <Field label="GitHub token (fine-grained, Contents read/write, this private repo only)">
+                    <Input
+                      type="password"
+                      autoComplete="off"
+                      placeholder={reportConfig.token ? "•••••••• saved" : "github_pat_…"}
+                      value={reportConfig.token}
+                      onChange={(e) => save({ token: e.target.value })}
+                    />
+                  </Field>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-4">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={reportSending || !reportConfig.token.trim()}
+                    onClick={async () => {
+                      setReportSending(true);
+                      try {
+                        const date = await sendDailyReportNow();
+                        setReportConfig(loadDailyReportConfig());
+                        toast.success(`Daily report for ${date} sent.`);
+                      } catch (e) {
+                        setReportConfig(loadDailyReportConfig());
+                        toast.error(
+                          e instanceof Error ? e.message : "Daily report failed to send.",
+                        );
+                      } finally {
+                        setReportSending(false);
+                      }
+                    }}
+                  >
+                    {reportSending ? "Sending…" : "Send now"}
+                  </Button>
+                  <span className="text-xs text-muted-foreground">
+                    {reportConfig.lastSentDate
+                      ? `Last sent: ${reportConfig.lastSentDate}${
+                          reportConfig.lastSentAt
+                            ? ` at ${new Date(reportConfig.lastSentAt).toLocaleString()}`
+                            : ""
+                        }`
+                      : "Nothing sent yet."}
+                    {reportConfig.lastError ? ` Last error: ${reportConfig.lastError}` : ""}
+                  </span>
                 </div>
               </>
             );
