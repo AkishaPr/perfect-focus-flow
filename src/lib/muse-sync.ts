@@ -1,8 +1,15 @@
 import { toast } from "sonner";
 import { z } from "zod";
-import { eventSchema, lessonStatSchema, markSchema, mistakeSchema, taskSchema } from "./schema";
+import {
+  eventSchema,
+  lessonStatSchema,
+  markSchema,
+  mistakeSchema,
+  taskSchema,
+  taskUpdateSchema,
+} from "./schema";
 import { useStore } from "./store";
-import type { CalEvent, LessonStat, Mistake, PaperMark, Task } from "./types";
+import type { CalEvent, LessonStat, Mistake, PaperMark, Task, TaskUpdate } from "./types";
 
 /**
  * GitHub sync: Muse pushes new classes, papers, tasks and marks into
@@ -18,8 +25,11 @@ import type { CalEvent, LessonStat, Mistake, PaperMark, Task } from "./types";
  * the data it already has.
  *
  * Safety rules:
- * - Nothing already in the store is ever changed or deleted. Incoming items
- *   are only *added*, and only when nothing like them is already there.
+ * - Nothing already in the store is ever deleted, and incoming items are
+ *   only *added* when nothing like them is already there. The one exception
+ *   is `taskUpdates`: an explicit instruction to move an existing open
+ *   task's deadline (deadline only — never title, status or anything else;
+ *   done tasks are never touched).
  * - Dedup: events by title + date (+ weekday/start when there is no date),
  *   tasks by title + deadline, marks by paper name + date. An incoming item
  *   with an id already in the store is also skipped, so re-importing the
@@ -55,6 +65,7 @@ export interface MuseSyncCounts {
   marks: number;
   mistakes: number;
   lessonStats: number;
+  taskUpdates: number;
 }
 
 export const emptySyncCounts = (): MuseSyncCounts => ({
@@ -63,10 +74,11 @@ export const emptySyncCounts = (): MuseSyncCounts => ({
   marks: 0,
   mistakes: 0,
   lessonStats: 0,
+  taskUpdates: 0,
 });
 
 export const totalSynced = (c: MuseSyncCounts): number =>
-  c.events + c.tasks + c.marks + c.mistakes + c.lessonStats;
+  c.events + c.tasks + c.marks + c.mistakes + c.lessonStats + c.taskUpdates;
 
 export interface MuseSyncInput {
   events?: CalEvent[];
@@ -74,6 +86,7 @@ export interface MuseSyncInput {
   marks?: PaperMark[];
   mistakes?: Mistake[];
   lessonStats?: LessonStat[];
+  taskUpdates?: TaskUpdate[];
 }
 
 export interface MuseSyncExisting {
@@ -164,6 +177,51 @@ export function pickNewMuseItems(
   return { events, tasks, marks, mistakes, lessonStats };
 }
 
+export interface AppliedTaskUpdates {
+  /** Copies of the tasks whose deadline changed, ready to upsert. */
+  updatedTasks: Task[];
+  /** Update ids that matched an open task; remember these as seen. */
+  appliedUpdateIds: string[];
+}
+
+/**
+ * Pure task-deadline updates: match by sourceId first (it beats a title
+ * match on a different task), else exact title. Only non-done tasks move,
+ * and only their deadline. An update that matches nothing open is NOT
+ * reported as applied, so it is not marked seen and can still land if the
+ * task is added or reopened later. Already-seen update ids are skipped,
+ * which makes re-syncing the same file a no-op.
+ */
+export function applyTaskUpdates(
+  tasks: Task[],
+  updates: TaskUpdate[],
+  seenIds: ReadonlySet<string>,
+): AppliedTaskUpdates {
+  const byId = new Map(tasks.map((t) => [t.id, t]));
+  const changed = new Map<string, Task>();
+  const appliedUpdateIds: string[] = [];
+  const handled = new Set<string>();
+  for (const u of updates) {
+    if (seenIds.has(u.id) || handled.has(u.id)) continue;
+    handled.add(u.id);
+    let matches = u.matchSourceId
+      ? [...byId.values()].filter((t) => t.sourceId === u.matchSourceId)
+      : [];
+    if (matches.length === 0 && u.matchTitle)
+      matches = [...byId.values()].filter((t) => t.title === u.matchTitle);
+    const open = matches.filter((t) => t.status !== "done");
+    if (open.length === 0) continue;
+    appliedUpdateIds.push(u.id);
+    for (const t of open) {
+      if (t.deadline === u.deadline) continue;
+      const next = { ...t, deadline: u.deadline };
+      byId.set(t.id, next);
+      changed.set(t.id, next);
+    }
+  }
+  return { updatedTasks: [...changed.values()], appliedUpdateIds };
+}
+
 /** Validate one collection entry-by-entry: a bad entry is skipped, the rest survive. */
 function validList<S extends z.ZodTypeAny>(raw: unknown, schema: S): z.output<S>[] {
   if (!Array.isArray(raw)) return [];
@@ -177,13 +235,13 @@ function validList<S extends z.ZodTypeAny>(raw: unknown, schema: S): z.output<S>
 
 /**
  * Validate a fetched muse-tasks.json: only the `events`, `tasks`, `marks`,
- * `mistakes` and `lessonStats` collections are read (goals/blocks/sessions/settings in the file are
+ * `mistakes`, `lessonStats` and `taskUpdates` collections are read (goals/blocks/sessions/settings in the file are
  * ignored — sync never touches those). Returns empty collections for
  * anything missing or malformed.
  */
 export function parseMuseSyncFile(raw: unknown): Required<MuseSyncInput> {
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
-    return { events: [], tasks: [], marks: [], mistakes: [], lessonStats: [] };
+    return { events: [], tasks: [], marks: [], mistakes: [], lessonStats: [], taskUpdates: [] };
   }
   const obj = raw as Record<string, unknown>;
   // The casts bridge zod's optional-as-undefined output and the store
@@ -194,6 +252,7 @@ export function parseMuseSyncFile(raw: unknown): Required<MuseSyncInput> {
     marks: validList(obj["marks"], markSchema) as PaperMark[],
     mistakes: validList(obj["mistakes"], mistakeSchema) as Mistake[],
     lessonStats: validList(obj["lessonStats"], lessonStatSchema) as LessonStat[],
+    taskUpdates: validList(obj["taskUpdates"], taskUpdateSchema) as TaskUpdate[],
   };
 }
 
@@ -227,6 +286,10 @@ function describeCounts(c: MuseSyncCounts): string {
   if (c.mistakes > 0) parts.push(`${c.mistakes} mistake${c.mistakes === 1 ? "" : "s"}`);
   if (c.lessonStats > 0)
     parts.push(`${c.lessonStats} lesson stat${c.lessonStats === 1 ? "" : "s"}`);
+  if (c.taskUpdates > 0)
+    parts.push(
+      `${c.taskUpdates} task deadline update${c.taskUpdates === 1 ? "" : "s"}`,
+    );
   return parts.join(", ");
 }
 
@@ -275,24 +338,33 @@ async function runMuseSync(): Promise<MuseSyncCounts> {
       incoming.tasks.length === 0 &&
       incoming.marks.length === 0 &&
       incoming.mistakes.length === 0 &&
-      incoming.lessonStats.length === 0
+      incoming.lessonStats.length === 0 &&
+      incoming.taskUpdates.length === 0
     )
       return none;
 
     const state = useStore.getState();
     const seen = loadSeenIds();
     const fresh = pickNewMuseItems(state, incoming, seen);
+    // Deadline updates apply to tasks already here plus any added this run.
+    const applied = applyTaskUpdates(
+      [...state.tasks, ...(fresh.tasks ?? [])],
+      incoming.taskUpdates,
+      seen,
+    );
     const counts: MuseSyncCounts = {
       events: fresh.events?.length ?? 0,
       tasks: fresh.tasks?.length ?? 0,
       marks: fresh.marks?.length ?? 0,
       mistakes: fresh.mistakes?.length ?? 0,
       lessonStats: fresh.lessonStats?.length ?? 0,
+      taskUpdates: applied.appliedUpdateIds.length,
     };
     if (totalSynced(counts) === 0) return none;
 
     for (const e of fresh.events ?? []) state.upsertEvent(e);
     for (const t of fresh.tasks ?? []) state.upsertTask(t);
+    for (const t of applied.updatedTasks) state.upsertTask(t);
     for (const m of fresh.marks ?? []) state.upsertMark(m);
     for (const m of fresh.mistakes ?? []) state.upsertMistake(m);
     for (const s of fresh.lessonStats ?? []) state.upsertLessonStat(s);
@@ -301,6 +373,7 @@ async function runMuseSync(): Promise<MuseSyncCounts> {
     for (const m of fresh.marks ?? []) seen.add(m.id);
     for (const m of fresh.mistakes ?? []) seen.add(m.id);
     for (const s of fresh.lessonStats ?? []) seen.add(s.id);
+    for (const id of applied.appliedUpdateIds) seen.add(id);
     saveSeenIds(seen);
 
     toast.success(`Muse added ${describeCounts(counts)} to your planner.`);
