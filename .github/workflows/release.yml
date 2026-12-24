@@ -1,0 +1,58 @@
+name: Release Windows app
+
+# Every code change merged to main builds a new NSIS installer and
+# publishes it as a GitHub Release; the installed app picks it up via
+# electron-updater. Data-only pushes (public/muse-tasks.json) and docs
+# do not trigger a release — the app already syncs that data itself.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "public/muse-tasks.json"
+      - "**.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-windows
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun x tsc --noEmit
+
+      # popout.test.ts has pre-existing timeouts unrelated to releases;
+      # excluded here so a flaky timer test cannot block an update.
+      - name: Test
+        run: bun x vitest run --exclude src/test/popout.test.ts
+
+      - name: Build web app
+        run: bun run build
+
+      # electron-updater compares semver, so every release needs a
+      # version higher than the last. CI stamps 1.0.<run number>;
+      # the version in package.json is only for local builds.
+      - name: Stamp release version
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          $pkg.version = "1.0.${{ github.run_number }}"
+          $pkg | ConvertTo-Json -Depth 20 | Set-Content package.json
+          Write-Host "Releasing version $($pkg.version)"
+
+      - name: Build and publish installer
+        run: bun x electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

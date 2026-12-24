@@ -11,7 +11,10 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "electron:dev": "electron .",
+    "electron:pack": "bun run build && electron-builder --win --dir",
+    "electron:dist": "bun run build && electron-builder --win"
   },
   "overrides": {
     "rolldown": "1.2.1"
@@ -69,7 +72,8 @@
     "vaul": "^1.1.2",
     "vite-tsconfig-paths": "^6.0.2",
     "zod": "^3.25.76",
-    "zustand": "^5.0.15"
+    "zustand": "^5.0.15",
+    "electron-updater": "^6.3.9"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
@@ -92,6 +96,54 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
     "vite": "8.1.5",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "version": "1.0.0",
+  "main": "electron/main.js",
+  "description": "Mission UCSC - Perfect Focus Flow study planner",
+  "author": "Akeesha Prabashwara",
+  "build": {
+    "appId": "com.akeesha.perfectfocusflow",
+    "productName": "Mission UCSC",
+    "asar": true,
+    "asarUnpack": [
+      ".output/**"
+    ],
+    "files": [
+      "electron/**",
+      ".output/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mission UCSC"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "AkishaPr",
+        "repo": "perfect-focus-flow",
+        "releaseType": "release"
+      }
+    ]
   }
 }

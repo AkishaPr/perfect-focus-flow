@@ -94,6 +94,7 @@ describe("migrate: accepts and normalises real data", () => {
         },
       ],
       sessions: [{ id: "s1", taskId: "t1", start: "a", end: "b", actualMin: 50 }],
+      lessonStats: [],
       marks: [
         { id: "m1", subject: "ict", paperName: "2019 P1", date: "2026-09-01", score: 55, max: 100 },
       ],
