@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  applyTaskUpdates,
   emptySyncCounts,
   museSyncUrls,
   parseMuseSyncFile,
@@ -8,7 +9,7 @@ import {
   type MuseSyncExisting,
   type MuseSyncInput,
 } from "@/lib/muse-sync";
-import type { CalEvent, PaperMark, Task } from "@/lib/types";
+import type { CalEvent, PaperMark, Task, TaskUpdate } from "@/lib/types";
 
 const event = (over: Partial<CalEvent> = {}): CalEvent => ({
   id: "e1",
@@ -127,16 +128,16 @@ describe("parseMuseSyncFile", () => {
   });
 
   it("returns empty collections for a missing file shape", () => {
-    expect(parseMuseSyncFile(null)).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [] });
-    expect(parseMuseSyncFile("nope")).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [] });
-    expect(parseMuseSyncFile({})).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [] });
+    expect(parseMuseSyncFile(null)).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [], taskUpdates: [] });
+    expect(parseMuseSyncFile("nope")).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [], taskUpdates: [] });
+    expect(parseMuseSyncFile({})).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [], taskUpdates: [] });
   });
 });
 
 describe("counts", () => {
   it("totals correctly", () => {
     expect(totalSynced(emptySyncCounts())).toBe(0);
-    expect(totalSynced({ events: 2, tasks: 1, marks: 1, mistakes: 1, lessonStats: 0 })).toBe(5);
+    expect(totalSynced({ events: 2, tasks: 1, marks: 1, mistakes: 1, lessonStats: 0, taskUpdates: 0 })).toBe(5);
   });
 });
 
@@ -178,5 +179,77 @@ describe("sourceId dedup and mistakes", () => {
     existing.mistakes.push(mistake);
     const second = pickNewMuseItems(existing, { mistakes: [{ ...mistake, id: "x2" }] }, new Set());
     expect(second.mistakes).toHaveLength(0);
+  });
+});
+
+describe("taskUpdates", () => {
+  const update = (over: Partial<TaskUpdate> = {}): TaskUpdate => ({
+    id: "u1",
+    matchTitle: task().title,
+    deadline: "2026-12-28",
+    reason: "Extended 7 days",
+    ...over,
+  });
+
+  it("moves an open matching task's deadline and nothing else", () => {
+    const before = task();
+    const r = applyTaskUpdates([before], [update()], new Set());
+    expect(r.appliedUpdateIds).toEqual(["u1"]);
+    expect(r.updatedTasks).toHaveLength(1);
+    expect(r.updatedTasks[0]).toEqual({ ...before, deadline: "2026-12-28" });
+  });
+
+  it("never touches a done task, and does not consume the update", () => {
+    const r = applyTaskUpdates([task({ status: "done" })], [update()], new Set());
+    expect(r.updatedTasks).toHaveLength(0);
+    expect(r.appliedUpdateIds).toHaveLength(0);
+  });
+
+  it("skips a non-matching update without consuming it", () => {
+    const r = applyTaskUpdates(
+      [task()],
+      [update({ matchTitle: "Some other task" })],
+      new Set(),
+    );
+    expect(r.updatedTasks).toHaveLength(0);
+    expect(r.appliedUpdateIds).toHaveLength(0);
+  });
+
+  it("is idempotent: a seen update id never re-applies", () => {
+    const first = applyTaskUpdates([task()], [update()], new Set());
+    const seen = new Set(first.appliedUpdateIds);
+    const moved = first.updatedTasks[0]!;
+    const again = applyTaskUpdates(
+      [{ ...moved, deadline: "2027-01-05" }],
+      [update()],
+      seen,
+    );
+    expect(again.updatedTasks).toHaveLength(0);
+    expect(again.appliedUpdateIds).toHaveLength(0);
+  });
+
+  it("sourceId beats a title match on a different task", () => {
+    const bySource = task({ id: "a", title: "Renamed", sourceId: "lesson-9" });
+    const byTitle = task({ id: "b" });
+    const r = applyTaskUpdates(
+      [bySource, byTitle],
+      [update({ matchSourceId: "lesson-9" })],
+      new Set(),
+    );
+    expect(r.updatedTasks.map((t) => t.id)).toEqual(["a"]);
+    expect(r.updatedTasks[0]?.deadline).toBe("2026-12-28");
+  });
+
+  it("drops invalid taskUpdates entries one by one when parsing", () => {
+    const parsed = parseMuseSyncFile({
+      taskUpdates: [
+        update(),
+        { id: "bad-date", matchTitle: "x", deadline: "2026-02-30" },
+        { id: "no-matcher", deadline: "2026-12-28" },
+        { matchTitle: "x", deadline: "2026-12-28" },
+      ],
+    });
+    expect(parsed.taskUpdates).toHaveLength(1);
+    expect(parsed.taskUpdates[0]?.id).toBe("u1");
   });
 });

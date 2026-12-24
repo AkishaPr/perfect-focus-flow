@@ -135,6 +135,17 @@ export interface Task {
   homeworkAskedAt?: string | undefined;
 }
 
+/** A Muse sync instruction to move one existing task's deadline; never stored as a task itself. */
+export interface TaskUpdate {
+  id: string;
+  /** Preferred matcher: the task's source-site id. */
+  matchSourceId?: string | undefined;
+  /** Fallback matcher: exact task title. */
+  matchTitle?: string | undefined;
+  deadline: string;
+  reason?: string | undefined;
+}
+
 export interface Goal {
   id: string;
   weekStart: string;

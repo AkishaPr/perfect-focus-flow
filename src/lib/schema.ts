@@ -15,6 +15,7 @@ import {
   type Settings,
   type StoreData,
   type Task,
+  type TaskUpdate,
 } from "./types";
 
 /**
@@ -90,6 +91,16 @@ export const taskSchema = z.object({
   askHomework: z.boolean().optional(),
   homeworkAskedAt: z.string().min(1).optional(),
 });
+
+export const taskUpdateSchema: z.ZodType<TaskUpdate> = z
+  .object({
+    id,
+    matchSourceId: z.string().min(1).optional(),
+    matchTitle: z.string().min(1).optional(),
+    deadline: dateStr,
+    reason: z.string().optional(),
+  })
+  .refine((u) => Boolean(u.matchSourceId || u.matchTitle), "task update needs a matcher");
 
 export const goalSchema = z.object({
   id,
