@@ -56,11 +56,11 @@ describe("starting", () => {
   it("offers the planner's pick, and starts on the length of the block it scheduled", async () => {
     seed();
     await renderFocus();
-    const select = screen.getByLabelText("What are you working on?") as HTMLSelectElement;
+    const select = screen.getByLabelText("What did you work on?") as HTMLSelectElement;
     expect(select.value).toBe("a");
     expect(select).toHaveDisplayValue(/★ .*Integration homework/);
 
-    fireEvent.click(screen.getByRole("button", { name: /Start focus · 45 min/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Start timer · 45 min/ }));
 
     const timer = useTimer.getState().timer;
     expect(timer).toMatchObject({ taskId: "a", phase: "focus", targetMin: 45 });
@@ -84,8 +84,8 @@ describe("starting", () => {
       makeTask({ id: "b", title: "Chill reading", estimateMin: 45, importance: 1 }),
     ]);
     await renderFocus();
-    fireEvent.change(screen.getByLabelText("What are you working on?"), { target: { value: "b" } });
-    fireEvent.click(screen.getByRole("button", { name: /Start focus · 50 min/ }));
+    fireEvent.change(screen.getByLabelText("What did you work on?"), { target: { value: "b" } });
+    fireEvent.click(screen.getByRole("button", { name: /Start timer · 50 min/ }));
 
     expect(useTimer.getState().timer).toMatchObject({ taskId: "b", targetMin: 50, blockId: null });
     expect(useStore.getState().blocks).toEqual([]);
@@ -118,7 +118,43 @@ describe("starting", () => {
     seed([]);
     await renderFocus();
     expect(screen.getByRole("link", { name: "Add a task" })).toHaveAttribute("href", "/tasks");
-    expect(screen.queryByRole("button", { name: /Start focus/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Start timer/ })).toBeNull();
+  });
+});
+
+describe("logging at the end (no timer)", () => {
+  it("logs a backdated session from a duration chip without starting a timer", async () => {
+    seed();
+    await renderFocus();
+    fireEvent.click(screen.getByRole("button", { name: "1h 30m" }));
+    fireEvent.click(screen.getByRole("button", { name: /Log session · 1h 30m/ }));
+
+    expect(useTimer.getState().timer).toBeNull();
+    const sessions = useStore.getState().sessions;
+    expect(sessions).toHaveLength(1);
+    expect(sessions[0]?.actualMin).toBe(90);
+    expect(new Date(sessions[0]!.end).getTime() - new Date(sessions[0]!.start).getTime()).toBe(
+      90 * 60_000,
+    );
+    expect(screen.getByText(/Studied today: 1h 30m/)).toBeInTheDocument();
+  });
+
+  it("logs custom minutes and can mark the task done", async () => {
+    seed();
+    await renderFocus();
+    fireEvent.change(screen.getByLabelText("Custom minutes studied"), {
+      target: { value: "25" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Log and mark task done/ }));
+
+    expect(useStore.getState().sessions[0]?.actualMin).toBe(25);
+    expect(useStore.getState().tasks[0]?.status).toBe("done");
+  });
+
+  it("keeps Log disabled until a duration is picked", async () => {
+    seed();
+    await renderFocus();
+    expect(screen.getByRole("button", { name: /^Log session$/ })).toBeDisabled();
   });
 });
 
@@ -213,7 +249,7 @@ describe("wrapping up", () => {
 
     // Back to the picker, with the session listed and the estimate updated.
     expect(
-      await screen.findByRole("region", { name: "Start a focus session" }),
+      await screen.findByRole("region", { name: "Log a study session" }),
     ).toBeInTheDocument();
     const list = screen.getByRole("region", { name: "Today's sessions" });
     expect(within(list).getByText("Integration homework")).toBeInTheDocument();
@@ -232,7 +268,7 @@ describe("wrapping up", () => {
     expect(task?.status).toBe("done");
     expect(task?.completedAt).toBe(NOW.toISOString());
     expect(useStore.getState().sessions[0]?.actualMin).toBe(30);
-    expect(await screen.findByText(/Nothing to focus on yet/)).toBeInTheDocument();
+    expect(await screen.findByText(/Nothing to log yet/)).toBeInTheDocument();
   });
 
   it("Cancel resumes the clock where it was", async () => {
@@ -299,7 +335,7 @@ describe("wrapping up", () => {
   it("releases the pinned block when a timer started from it logs nothing", async () => {
     seed();
     await renderFocus();
-    fireEvent.click(screen.getByRole("button", { name: /Start focus/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Start timer/ }));
     expect(useStore.getState().blocks).toHaveLength(1);
     fireEvent.click(await screen.findByRole("button", { name: /Stop/ }));
     fireEvent.click(screen.getByRole("button", { name: "Save and stop" })); // 0 minutes elapsed
@@ -373,7 +409,7 @@ describe("the saved timer", () => {
   it("survives a reload", async () => {
     seed();
     await renderFocus();
-    fireEvent.click(screen.getByRole("button", { name: /Start focus/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Start timer/ }));
     const saved = useTimer.getState().timer;
     const raw = localStorage.getItem(TIMER_KEY);
     expect(raw).toBeTruthy();

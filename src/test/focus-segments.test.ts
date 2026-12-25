@@ -3,6 +3,7 @@ import {
   deleteSessionState,
   markInProgress,
   recordFocusSegment,
+  recordManualSession,
   type FocusSlice,
   type SegmentInput,
 } from "@/lib/focus/segments";
@@ -241,5 +242,50 @@ describe("markInProgress", () => {
       expect(markInProgress(tasks, t.id).find((x) => x.id === t.id)?.status).toBe(
         t.status === "done" ? "done" : "in_progress",
       );
+  });
+});
+
+describe("recordManualSession (log at the end, no timer)", () => {
+  const manual = (over = {}) => ({
+    sessionId: "m1",
+    taskId: "a",
+    endedAtMs: at(19, 18, 0).getTime(),
+    minutes: 90,
+    taskDone: false,
+    ...over,
+  });
+
+  it("backdates the session so it ends when logged, with a matching done block", () => {
+    const out = recordManualSession(slice(), manual());
+    expect(out.sessions).toEqual([
+      {
+        id: "m1",
+        taskId: "a",
+        start: at(19, 16, 30).toISOString(),
+        end: at(19, 18, 0).toISOString(),
+        actualMin: 90,
+        blockId: "focus:m1",
+      },
+    ]);
+    expect(out.blocks[0]).toMatchObject({ date: "2026-10-19", start: "16:30", end: "18:00", status: "done" });
+    expect(out.tasks[0]?.status).toBe("in_progress");
+  });
+
+  it("a late-night log stays on the same study day", () => {
+    const out = recordManualSession(
+      slice(),
+      manual({ endedAtMs: at(20, 1, 0).getTime(), minutes: 120 }),
+    );
+    expect(out.sessions[0]?.start).toBe(at(19, 23, 0).toISOString());
+    expect(out.blocks[0]).toMatchObject({ date: "2026-10-19", start: "23:00", end: "01:00" });
+  });
+
+  it("taskDone finishes the task; nonsense minutes log nothing", () => {
+    expect(recordManualSession(slice(), manual({ taskDone: true })).tasks[0]?.status).toBe("done");
+    for (const minutes of [0, -30, Number.NaN, 24 * 60 + 1]) {
+      const out = recordManualSession(slice(), manual({ minutes }));
+      expect(out.sessions).toEqual([]);
+      expect(out.blocks).toEqual([]);
+    }
   });
 });

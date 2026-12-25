@@ -133,3 +133,35 @@ export function markInProgress(tasks: Task[], taskId: string): Task[] {
       : t,
   );
 }
+
+export interface ManualSessionInput {
+  sessionId: string;
+  taskId: string;
+  /** When the session ended (usually now, when she logs it). */
+  endedAtMs: number;
+  /** Minutes studied, as entered at the end. 1..1440; anything else logs nothing. */
+  minutes: number;
+  taskDone: boolean;
+}
+
+/**
+ * Log a session after the fact, with no timer: the same session + block record a finished
+ * timer segment produces, backdated so it starts `minutes` before it ended. Graphs, daily
+ * and weekly totals and the daily report read sessions, so they need no special case.
+ * The block is "done" for the span logged (there was no plan to fall short of); the task
+ * itself is only finished when `taskDone` is set.
+ */
+export function recordManualSession(s: FocusSlice, input: ManualSessionInput): FocusSlice {
+  const minutes = Number.isFinite(input.minutes) ? Math.round(input.minutes) : 0;
+  if (minutes < 1 || minutes > 24 * 60) return s;
+  return recordFocusSegment(s, {
+    sessionId: input.sessionId,
+    taskId: input.taskId,
+    blockId: null,
+    startedAtMs: input.endedAtMs - minutes * 60_000,
+    endedAtMs: input.endedAtMs,
+    minutes,
+    plannedMin: minutes,
+    taskDone: input.taskDone,
+  });
+}
