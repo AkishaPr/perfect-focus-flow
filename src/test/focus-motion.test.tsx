@@ -53,7 +53,7 @@ describe("focus timer: sound", () => {
   it("starting focus makes the click", async () => {
     await renderFocus();
     expect(playSound).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: /Start focus/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Start timer/ }));
     expect(playSound).toHaveBeenCalledExactlyOnceWith("start");
     expect(useTimer.getState().timer).not.toBeNull();
   });
@@ -120,7 +120,7 @@ describe("focus timer: how it looks", () => {
 
   it("the timer card arrives with an entrance, as the idle card does", async () => {
     const idle = await renderFocus();
-    expect(screen.getByRole("region", { name: "Start a focus session" }).className).toContain(
+    expect(screen.getByRole("region", { name: "Log a study session" }).className).toContain(
       "motion-rise",
     );
     idle.unmount();
