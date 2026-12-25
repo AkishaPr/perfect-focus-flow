@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Check, Coffee, Pause, Play, Square, Trash2 } from "lucide-react";
+import { Check, Coffee, NotebookPen, Pause, Play, Square, Trash2 } from "lucide-react";
 import { AnimatedClock } from "@/components/AnimatedClock";
 import { PageHeader } from "@/components/AppShell";
 import { PopoutButton } from "@/components/TimerPopout";
@@ -23,7 +23,8 @@ import { remainingMin, sessionDate, spentMin, studiedMinOn } from "@/lib/planner
 import { buildToday } from "@/lib/planner/today";
 import { stagger } from "@/lib/motion";
 import { playSound } from "@/lib/sound";
-import { useStore } from "@/lib/store";
+import { uid, useStore } from "@/lib/store";
+import { toast } from "sonner";
 import { SUBJECT_LABEL, type PlanBlock, type Task } from "@/lib/types";
 
 const PLAN_STEP_MS = 5 * 60_000;
@@ -52,7 +53,7 @@ export function Focus({ now: nowOverride }: { now?: Date }) {
   const timer = useTimer((s) => s.timer);
   return (
     <>
-      <PageHeader title="Focus" subtitle="Study timer with actual-duration tracking." />
+      <PageHeader title="Focus" subtitle="Log a finished session, or run the timer if you want it." />
       <div className="mx-auto max-w-2xl space-y-6">
         {timer ? <Running timer={timer} now={now} /> : <Idle now={now} />}
         <SessionsToday now={now} />
@@ -75,7 +76,10 @@ function Idle({ now }: { now: Date }) {
   const marks = useStore((s) => s.marks);
   const mistakes = useStore((s) => s.mistakes);
   const begin = useTimer((s) => s.begin);
+  const logManualSession = useStore((s) => s.logManualSession);
   const [choice, setChoice] = useState<string | null>(null);
+  const [logMinutes, setLogMinutes] = useState<number | null>(null);
+  const [customMinutes, setCustomMinutes] = useState("");
 
   const step = Math.floor(now.getTime() / PLAN_STEP_MS);
   const planNow = useMemo(() => new Date(step * PLAN_STEP_MS), [step]);
@@ -103,25 +107,43 @@ function Idle({ now }: { now: Date }) {
   if (open.length === 0) {
     return (
       <section
-        aria-label="Start a focus session"
+        aria-label="Log a study session"
         className={`${CARD} motion-rise text-sm text-muted-foreground`}
       >
-        Nothing to focus on yet.{" "}
+        Nothing to log yet.{" "}
         <Link to="/tasks" className="underline">
           Add a task
         </Link>{" "}
-        and come back to start the timer.
+        and come back to log your session.
       </section>
     );
   }
 
+  const custom = Number(customMinutes);
+  const chosenMinutes =
+    customMinutes.trim() !== "" && Number.isFinite(custom) ? Math.round(custom) : logMinutes;
+  const minutesOk = chosenMinutes !== null && chosenMinutes >= 1 && chosenMinutes <= 24 * 60;
+  const logSession = (taskDone: boolean) => {
+    if (!task || !minutesOk || chosenMinutes === null) return;
+    logManualSession({
+      sessionId: uid(),
+      taskId: task.id,
+      endedAtMs: now.getTime(),
+      minutes: chosenMinutes,
+      taskDone,
+    });
+    toast.success(`Logged ${fmtMin(chosenMinutes)} on ${task.title}`);
+    setLogMinutes(null);
+    setCustomMinutes("");
+  };
+
   return (
-    <section aria-label="Start a focus session" className={`${CARD} motion-rise`}>
+    <section aria-label="Log a study session" className={`${CARD} motion-rise`}>
       <label
         htmlFor="focus-task"
         className="text-xs font-medium uppercase tracking-wide text-muted-foreground"
       >
-        What are you working on?
+        What did you work on?
       </label>
       <select
         id="focus-task"
@@ -146,26 +168,77 @@ function Idle({ now }: { now: Date }) {
         <div className="mt-5">
           <TaskLine task={task} />
           <TaskProgress task={task} />
-          <div className="mt-4">
-            <Button
-              onClick={() => {
-                playSound("start");
-                begin(task.id, now.getTime(), block);
-              }}
-            >
-              <Play className="h-4 w-4" /> Start focus · {fmtMin(lengthMin)}
-            </Button>
+
+          <div className="mt-5" role="group" aria-label="Log a finished session">
+            <p className="text-sm font-medium">Finished studying? Log it</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              No timer needed — pick how long you studied and it counts from now backwards.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {[30, 45, 60, 90, 120].map((m) => (
+                <Button
+                  key={m}
+                  size="sm"
+                  variant={logMinutes === m && customMinutes.trim() === "" ? "default" : "outline"}
+                  aria-pressed={logMinutes === m && customMinutes.trim() === ""}
+                  onClick={() => {
+                    setLogMinutes(m);
+                    setCustomMinutes("");
+                  }}
+                >
+                  {fmtMin(m)}
+                </Button>
+              ))}
+              <Input
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={24 * 60}
+                placeholder="Custom min"
+                aria-label="Custom minutes studied"
+                value={customMinutes}
+                onChange={(e) => setCustomMinutes(e.target.value)}
+                className="h-8 w-28"
+              />
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button disabled={!minutesOk} onClick={() => logSession(false)}>
+                <NotebookPen className="h-4 w-4" /> Log session
+                {minutesOk && chosenMinutes !== null ? ` · ${fmtMin(chosenMinutes)}` : ""}
+              </Button>
+              <Button disabled={!minutesOk} variant="secondary" onClick={() => logSession(true)}>
+                <Check className="h-4 w-4" /> Log and mark task done
+              </Button>
+            </div>
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">
-            {block
-              ? "Follows the block the planner scheduled."
-              : `Uses your ${settings.focusMin}-minute focus length`}
-            {" · "}
-            {settings.breakMin}-minute breaks.{" "}
-            <Link to="/settings" className="underline">
-              Change in Settings
-            </Link>
-          </p>
+
+          <div className="mt-6 border-t pt-4">
+            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              Or use the timer (optional)
+            </p>
+            <div className="mt-2">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  playSound("start");
+                  begin(task.id, now.getTime(), block);
+                }}
+              >
+                <Play className="h-4 w-4" /> Start timer · {fmtMin(lengthMin)}
+              </Button>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Handy for timed papers.{" "}
+              {block
+                ? "Follows the block the planner scheduled."
+                : `Uses your ${settings.focusMin}-minute focus length`}
+              {" · "}
+              {settings.breakMin}-minute breaks.{" "}
+              <Link to="/settings" className="underline">
+                Change in Settings
+              </Link>
+            </p>
+          </div>
         </div>
       )}
     </section>
