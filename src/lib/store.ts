@@ -5,6 +5,8 @@ import {
   deleteSessionState,
   markInProgress,
   recordFocusSegment,
+  recordManualSession,
+  type ManualSessionInput,
   type SegmentInput,
 } from "./focus/segments";
 import { resolveMissedState, type Decision } from "./planner/recovery";
@@ -108,6 +110,8 @@ interface Actions {
   completeBlock: (blockId: string, now?: Date) => void;
   /** Stage 6: log a finished focus segment as a session plus a done/partial block. */
   logFocusSegment: (seg: SegmentInput) => void;
+  /** Log a finished session at the end, no timer: backdated by the minutes entered. */
+  logManualSession: (input: ManualSessionInput) => void;
   /** Stage 6: delete a session and the block it produced. */
   deleteSession: (id: string) => void;
   /** Stage 6: a timer started on this task, so it is no longer just "to do". */
@@ -305,6 +309,7 @@ export const useStore = create<StoreData & Actions>()(
       releaseBlock: (blockId) => set((s) => releaseBlockState(s, blockId)),
       completeBlock: (blockId, now) => set((s) => completeBlockState(s, blockId, now)),
       logFocusSegment: (seg) => set((s) => recordFocusSegment(s, seg)),
+      logManualSession: (input) => set((s) => recordManualSession(s, input)),
       deleteSession: (id) => set((s) => deleteSessionState(s, id)),
       markTaskInProgress: (taskId) => set((s) => ({ tasks: markInProgress(s.tasks, taskId) })),
       upsertMark: (m) => set((s) => ({ marks: upsert(s.marks, m) })),
