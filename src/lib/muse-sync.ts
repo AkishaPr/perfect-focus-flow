@@ -2,6 +2,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import {
   eventSchema,
+  goalSchema,
   lessonStatSchema,
   markSchema,
   mistakeSchema,
@@ -9,7 +10,7 @@ import {
   taskUpdateSchema,
 } from "./schema";
 import { useStore } from "./store";
-import type { CalEvent, LessonStat, Mistake, PaperMark, Task, TaskUpdate } from "./types";
+import type { CalEvent, Goal, LessonStat, Mistake, PaperMark, Task, TaskUpdate } from "./types";
 
 /**
  * GitHub sync: Muse pushes new classes, papers, tasks and marks into
@@ -30,7 +31,7 @@ import type { CalEvent, LessonStat, Mistake, PaperMark, Task, TaskUpdate } from 
  *   is `taskUpdates`: an explicit instruction to move an existing open
  *   task's deadline (deadline only — never title, status or anything else;
  *   done tasks are never touched).
- * - Dedup: events by title + date (+ weekday/start when there is no date),
+ * - Dedup: goals by sourceId (else week + title), events by title + date (+ weekday/start when there is no date),
  *   tasks by title + deadline, marks by paper name + date. An incoming item
  *   with an id already in the store is also skipped, so re-importing the
  *   same file never duplicates anything.
@@ -60,6 +61,7 @@ export function museSyncUrls(now: number = Date.now()): string[] {
 const SEEN_KEY = "alcc:muse-sync:seen";
 
 export interface MuseSyncCounts {
+  goals: number;
   events: number;
   tasks: number;
   marks: number;
@@ -69,6 +71,7 @@ export interface MuseSyncCounts {
 }
 
 export const emptySyncCounts = (): MuseSyncCounts => ({
+  goals: 0,
   events: 0,
   tasks: 0,
   marks: 0,
@@ -78,9 +81,10 @@ export const emptySyncCounts = (): MuseSyncCounts => ({
 });
 
 export const totalSynced = (c: MuseSyncCounts): number =>
-  c.events + c.tasks + c.marks + c.mistakes + c.lessonStats + c.taskUpdates;
+  c.goals + c.events + c.tasks + c.marks + c.mistakes + c.lessonStats + c.taskUpdates;
 
 export interface MuseSyncInput {
+  goals?: Goal[];
   events?: CalEvent[];
   tasks?: Task[];
   marks?: PaperMark[];
@@ -90,12 +94,17 @@ export interface MuseSyncInput {
 }
 
 export interface MuseSyncExisting {
+  goals: Goal[];
   events: CalEvent[];
   tasks: Task[];
   marks: PaperMark[];
   mistakes: Mistake[];
   lessonStats: LessonStat[];
 }
+
+/** A goal is "the same" by its Muse source id when it has one, else week + title. */
+export const goalKey = (g: Goal): string =>
+  g.sourceId ? `src:${g.sourceId}` : `${g.weekStart}|${g.title}`;
 
 /** Same rule the file itself documents: an event is "the same" by title + date. */
 export const eventKey = (e: CalEvent): string =>
@@ -114,8 +123,7 @@ export const mistakeKey = (m: Mistake): string =>
   `${m.paperName ?? ""}|${m.topic}|${m.date}|${m.marksLost}`;
 
 /** A lesson stat is "the same" by paper + question + lesson. */
-export const lessonStatKey = (s: LessonStat): string =>
-  `${s.paperName}|${s.question}|${s.lesson}`;
+export const lessonStatKey = (s: LessonStat): string => `${s.paperName}|${s.question}|${s.lesson}`;
 
 /**
  * Pure merge: return only the incoming items that are not already in the
@@ -127,6 +135,8 @@ export function pickNewMuseItems(
   incoming: MuseSyncInput,
   seenIds: ReadonlySet<string>,
 ): MuseSyncInput {
+  const seenGoals = new Set(existing.goals.map(goalKey));
+  const seenGoalIds = new Set(existing.goals.map((g) => g.id));
   const seenEvents = new Set(existing.events.map(eventKey));
   const seenEventIds = new Set(existing.events.map((e) => e.id));
   const seenTasks = new Set(existing.tasks.map(taskKey));
@@ -138,6 +148,13 @@ export function pickNewMuseItems(
   const seenLessonStats = new Set(existing.lessonStats.map(lessonStatKey));
   const seenLessonStatIds = new Set(existing.lessonStats.map((s) => s.id));
 
+  const goals: Goal[] = [];
+  for (const g of incoming.goals ?? []) {
+    if (seenIds.has(g.id) || seenGoalIds.has(g.id) || seenGoals.has(goalKey(g))) continue;
+    seenGoals.add(goalKey(g));
+    seenGoalIds.add(g.id);
+    goals.push(g);
+  }
   const events: CalEvent[] = [];
   for (const e of incoming.events ?? []) {
     if (seenIds.has(e.id) || seenEventIds.has(e.id) || seenEvents.has(eventKey(e))) continue;
@@ -174,7 +191,7 @@ export function pickNewMuseItems(
     seenLessonStatIds.add(s.id);
     lessonStats.push(s);
   }
-  return { events, tasks, marks, mistakes, lessonStats };
+  return { goals, events, tasks, marks, mistakes, lessonStats };
 }
 
 export interface AppliedTaskUpdates {
@@ -234,19 +251,28 @@ function validList<S extends z.ZodTypeAny>(raw: unknown, schema: S): z.output<S>
 }
 
 /**
- * Validate a fetched muse-tasks.json: only the `events`, `tasks`, `marks`,
- * `mistakes`, `lessonStats` and `taskUpdates` collections are read (goals/blocks/sessions/settings in the file are
- * ignored — sync never touches those). Returns empty collections for
+ * Validate a fetched muse-tasks.json: only the `goals`, `events`, `tasks`,
+ * `marks`, `mistakes`, `lessonStats` and `taskUpdates` collections are read
+ * (blocks/sessions/settings in the file are ignored — sync never touches those). Returns empty collections for
  * anything missing or malformed.
  */
 export function parseMuseSyncFile(raw: unknown): Required<MuseSyncInput> {
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
-    return { events: [], tasks: [], marks: [], mistakes: [], lessonStats: [], taskUpdates: [] };
+    return {
+      goals: [],
+      events: [],
+      tasks: [],
+      marks: [],
+      mistakes: [],
+      lessonStats: [],
+      taskUpdates: [],
+    };
   }
   const obj = raw as Record<string, unknown>;
   // The casts bridge zod's optional-as-undefined output and the store
   // types' exactOptionalPropertyTypes; entries were just validated above.
   return {
+    goals: validList(obj["goals"], goalSchema) as Goal[],
     events: validList(obj["events"], eventSchema) as CalEvent[],
     tasks: validList(obj["tasks"], taskSchema) as Task[],
     marks: validList(obj["marks"], markSchema) as PaperMark[],
@@ -280,6 +306,7 @@ function saveSeenIds(ids: Set<string>): void {
 
 function describeCounts(c: MuseSyncCounts): string {
   const parts: string[] = [];
+  if (c.goals > 0) parts.push(`${c.goals} weekly goal${c.goals === 1 ? "" : "s"}`);
   if (c.events > 0) parts.push(`${c.events} class${c.events === 1 ? "" : "es"}`);
   if (c.tasks > 0) parts.push(`${c.tasks} task${c.tasks === 1 ? "" : "s"}`);
   if (c.marks > 0) parts.push(`${c.marks} mark${c.marks === 1 ? "" : "s"}`);
@@ -287,9 +314,7 @@ function describeCounts(c: MuseSyncCounts): string {
   if (c.lessonStats > 0)
     parts.push(`${c.lessonStats} lesson stat${c.lessonStats === 1 ? "" : "s"}`);
   if (c.taskUpdates > 0)
-    parts.push(
-      `${c.taskUpdates} task deadline update${c.taskUpdates === 1 ? "" : "s"}`,
-    );
+    parts.push(`${c.taskUpdates} task deadline update${c.taskUpdates === 1 ? "" : "s"}`);
   return parts.join(", ");
 }
 
@@ -334,6 +359,7 @@ async function runMuseSync(): Promise<MuseSyncCounts> {
     const incoming = await fetchMuseSyncFile();
     if (!incoming) return none;
     if (
+      incoming.goals.length === 0 &&
       incoming.events.length === 0 &&
       incoming.tasks.length === 0 &&
       incoming.marks.length === 0 &&
@@ -353,6 +379,7 @@ async function runMuseSync(): Promise<MuseSyncCounts> {
       seen,
     );
     const counts: MuseSyncCounts = {
+      goals: fresh.goals?.length ?? 0,
       events: fresh.events?.length ?? 0,
       tasks: fresh.tasks?.length ?? 0,
       marks: fresh.marks?.length ?? 0,
@@ -362,12 +389,14 @@ async function runMuseSync(): Promise<MuseSyncCounts> {
     };
     if (totalSynced(counts) === 0) return none;
 
+    for (const g of fresh.goals ?? []) state.upsertGoal(g);
     for (const e of fresh.events ?? []) state.upsertEvent(e);
     for (const t of fresh.tasks ?? []) state.upsertTask(t);
     for (const t of applied.updatedTasks) state.upsertTask(t);
     for (const m of fresh.marks ?? []) state.upsertMark(m);
     for (const m of fresh.mistakes ?? []) state.upsertMistake(m);
     for (const s of fresh.lessonStats ?? []) state.upsertLessonStat(s);
+    for (const g of fresh.goals ?? []) seen.add(g.id);
     for (const e of fresh.events ?? []) seen.add(e.id);
     for (const t of fresh.tasks ?? []) seen.add(t.id);
     for (const m of fresh.marks ?? []) seen.add(m.id);
