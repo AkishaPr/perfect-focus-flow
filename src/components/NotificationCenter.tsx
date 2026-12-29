@@ -110,13 +110,17 @@ function toastFallback(n: DueNotification) {
 /** One check-and-deliver pass. Exported for tests; the component ticks it. */
 export function runNotificationCheck(now: Date = new Date()): DueNotification[] {
   if (typeof window === "undefined") return [];
-  const { settings, events, tasks } = useStore.getState();
+  const { settings, events, tasks, goals, sessions, blocks, marks } = useStore.getState();
   const timer = useTimer.getState().timer;
   const sent = loadSent(now.getTime());
   const due = dueNotifications({
     settings,
     events,
     tasks,
+    goals,
+    sessions,
+    blocks,
+    marks,
     activeFocus: timer?.phase === "focus" && timer.runStartedAt !== null,
     now,
     sentIds: Object.keys(sent),

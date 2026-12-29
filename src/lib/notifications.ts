@@ -1,5 +1,15 @@
 import { addDays, eventsOn, toMin, ymd } from "./calendar";
-import { SUBJECT_LABEL, type CalEvent, type Settings, type Task } from "./types";
+import { goalPaceSummary } from "./goals";
+import {
+  SUBJECT_LABEL,
+  type CalEvent,
+  type Goal,
+  type PaperMark,
+  type PlanBlock,
+  type Session,
+  type Settings,
+  type Task,
+} from "./types";
 
 /**
  * Smart notifications, as a pure engine: given the planner data and the clock, which
@@ -12,8 +22,8 @@ import { SUBJECT_LABEL, type CalEvent, type Settings, type Task } from "./types"
  * - A task deadline is an upload cutoff. Deadlines are date-only in this app, so a
  *   deadline means 23:59 that day. Cutoffs alert the evening before (default 20:00)
  *   and again 2 hours before.
- * - One morning digest at wake time: today's classes plus tasks due today (or
- *   overdue). Only when there is something to say.
+ * - One morning digest at wake time: today's classes, tasks due today (or
+ *   overdue), and this week's goal pace. Only when there is something to say.
  * - Quiet hours run sleep -> wake and wrap overnight. Nothing fires inside them;
  *   a cutoff alert that falls in quiet hours is not lost — it becomes due at wake
  *   (as long as the cutoff itself is still ahead).
@@ -51,6 +61,11 @@ export interface NotificationInput {
   settings: Settings;
   events: CalEvent[];
   tasks: Task[];
+  /** Weekly goals + activity for the digest pace line. Optional for older callers/tests. */
+  goals?: Goal[];
+  sessions?: Session[];
+  blocks?: PlanBlock[];
+  marks?: PaperMark[];
   /** A focus phase is running right now. */
   activeFocus: boolean;
   now: Date;
@@ -207,7 +222,13 @@ export function dueNotifications(input: NotificationInput): DueNotification[] {
       const dueTasks = tasks.filter(
         (t) => openTask(t) && t.deadline !== undefined && t.deadline <= todayKey,
       );
-      if (todaysClasses.length > 0 || dueTasks.length > 0) {
+      const pace = goalPaceSummary(
+        input.goals ?? [],
+        tasks,
+        { sessions: input.sessions, blocks: input.blocks, marks: input.marks },
+        now,
+      );
+      if (todaysClasses.length > 0 || dueTasks.length > 0 || pace) {
         const parts: string[] = [];
         if (todaysClasses.length > 0) {
           const first = todaysClasses[0]!;
@@ -221,6 +242,7 @@ export function dueNotifications(input: NotificationInput): DueNotification[] {
             `${dueTasks.length} task${dueTasks.length === 1 ? "" : "s"} due${overdue > 0 ? ` (${overdue} overdue)` : " today"}`,
           );
         }
+        if (pace) parts.push(pace);
         push({
           id: `digest:${todayKey}`,
           kind: "digest",

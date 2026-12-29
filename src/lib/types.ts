@@ -146,12 +146,29 @@ export interface TaskUpdate {
   reason?: string | undefined;
 }
 
+/** How a weekly goal's progress is counted automatically (no manual ticking). */
+export const GOAL_METRICS = ["tasks", "papers", "sessions", "minutes", "recall"] as const;
+export type GoalMetric = (typeof GOAL_METRICS)[number];
+
 export interface Goal {
   id: string;
   weekStart: string;
   type: TaskType;
   target: number;
   title: string;
+  /** Subject the goal is about, when it is subject-specific. */
+  subject?: Subject | undefined;
+  /**
+   * Auto-progress metric. Absent = legacy behaviour (linked done tasks only).
+   * "tasks": done tasks matching subject+type (or linked). "papers": timed
+   * papers done / marks logged that week. "sessions"/"minutes": logged study
+   * sessions for the subject. "recall": done revision tasks for the subject.
+   */
+  metric?: GoalMetric | undefined;
+  /** Why Muse set this goal / what "done" looks like. */
+  notes?: string | undefined;
+  /** Stable id when Muse synced this goal in; sync dedupes on it. */
+  sourceId?: string | undefined;
 }
 
 export interface PlanBlock {

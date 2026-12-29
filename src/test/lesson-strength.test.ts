@@ -103,7 +103,7 @@ describe("lessonStrength aggregation", () => {
 });
 
 describe("lessonStats sync", () => {
-  const existing = { events: [], tasks: [], marks: [], mistakes: [], lessonStats: [] };
+  const existing = { goals: [], events: [], tasks: [], marks: [], mistakes: [], lessonStats: [] };
 
   it("dedupes by paper + question + lesson, and by seen id", () => {
     const first = pickNewMuseItems(existing, { lessonStats: [stat()] }, new Set());

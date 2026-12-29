@@ -9,7 +9,7 @@ import { uid, useStore } from "@/lib/store";
 import { addDays, studyDayStart, weekStart, ymd } from "@/lib/calendar";
 import { goalProgress } from "@/lib/goals";
 import { stagger } from "@/lib/motion";
-import { TASK_TYPES, type Goal, type TaskType } from "@/lib/types";
+import { SUBJECT_LABEL, TASK_TYPES, type Goal, type TaskType } from "@/lib/types";
 
 export const Route = createFileRoute("/goals")({
   head: () => ({
@@ -29,6 +29,9 @@ export const Route = createFileRoute("/goals")({
 function GoalsPage() {
   const goals = useStore((s) => s.goals);
   const tasks = useStore((s) => s.tasks);
+  const sessions = useStore((s) => s.sessions);
+  const blocks = useStore((s) => s.blocks);
+  const marks = useStore((s) => s.marks);
   const upsert = useStore((s) => s.upsertGoal);
   const del = useStore((s) => s.deleteGoal);
   const [editing, setEditing] = useState<Goal | null>(null);
@@ -124,7 +127,7 @@ function GoalsPage() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {mine.map((g, i) => {
-            const p = goalProgress(g, tasks);
+            const p = goalProgress(g, tasks, { sessions, blocks, marks });
             if (editing?.id === g.id) {
               const bad = !editing.title.trim() || editing.target < 1;
               return (
@@ -199,8 +202,12 @@ function GoalsPage() {
                   <div>
                     <div className="font-medium">{g.title}</div>
                     <div className="text-xs capitalize text-muted-foreground">
-                      {g.type} · {p.linked} linked task{p.linked === 1 ? "" : "s"}
+                      {g.subject ? `${SUBJECT_LABEL[g.subject]} · ` : ""}
+                      {g.metric
+                        ? `auto-counted (${g.metric})`
+                        : `${g.type} · ${p.linked} linked task${p.linked === 1 ? "" : "s"}`}
                     </div>
+                    {g.notes && <div className="mt-1 text-xs text-muted-foreground">{g.notes}</div>}
                   </div>
                   <div className="flex">
                     <Button
@@ -240,7 +247,9 @@ function GoalsPage() {
         </div>
       )}
       <p className="mt-4 text-xs text-muted-foreground">
-        Link tasks to a goal from the task editor. Progress counts linked tasks marked done.
+        Muse sets 3–4 goals each Monday; auto-counted goals update from your papers, sessions and
+        finished tasks — no ticking needed. Goals you add yourself count linked tasks marked done
+        (link from the task editor).
       </p>
     </>
   );
