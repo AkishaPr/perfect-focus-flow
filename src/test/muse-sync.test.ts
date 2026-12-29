@@ -52,7 +52,14 @@ const mark = (over: Partial<PaperMark> = {}): PaperMark => ({
   ...over,
 });
 
-const emptyExisting = (): MuseSyncExisting => ({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [] });
+const emptyExisting = (): MuseSyncExisting => ({
+  goals: [],
+  events: [],
+  tasks: [],
+  marks: [],
+  mistakes: [],
+  lessonStats: [],
+});
 
 describe("pickNewMuseItems", () => {
   it("adds new events, tasks and marks", () => {
@@ -128,16 +135,50 @@ describe("parseMuseSyncFile", () => {
   });
 
   it("returns empty collections for a missing file shape", () => {
-    expect(parseMuseSyncFile(null)).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [], taskUpdates: [] });
-    expect(parseMuseSyncFile("nope")).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [], taskUpdates: [] });
-    expect(parseMuseSyncFile({})).toEqual({ events: [], tasks: [], marks: [], mistakes: [], lessonStats: [], taskUpdates: [] });
+    expect(parseMuseSyncFile(null)).toEqual({
+      goals: [],
+      events: [],
+      tasks: [],
+      marks: [],
+      mistakes: [],
+      lessonStats: [],
+      taskUpdates: [],
+    });
+    expect(parseMuseSyncFile("nope")).toEqual({
+      goals: [],
+      events: [],
+      tasks: [],
+      marks: [],
+      mistakes: [],
+      lessonStats: [],
+      taskUpdates: [],
+    });
+    expect(parseMuseSyncFile({})).toEqual({
+      goals: [],
+      events: [],
+      tasks: [],
+      marks: [],
+      mistakes: [],
+      lessonStats: [],
+      taskUpdates: [],
+    });
   });
 });
 
 describe("counts", () => {
   it("totals correctly", () => {
     expect(totalSynced(emptySyncCounts())).toBe(0);
-    expect(totalSynced({ events: 2, tasks: 1, marks: 1, mistakes: 1, lessonStats: 0, taskUpdates: 0 })).toBe(5);
+    expect(
+      totalSynced({
+        goals: 0,
+        events: 2,
+        tasks: 1,
+        marks: 1,
+        mistakes: 1,
+        lessonStats: 0,
+        taskUpdates: 0,
+      }),
+    ).toBe(5);
   });
 });
 
@@ -206,11 +247,7 @@ describe("taskUpdates", () => {
   });
 
   it("skips a non-matching update without consuming it", () => {
-    const r = applyTaskUpdates(
-      [task()],
-      [update({ matchTitle: "Some other task" })],
-      new Set(),
-    );
+    const r = applyTaskUpdates([task()], [update({ matchTitle: "Some other task" })], new Set());
     expect(r.updatedTasks).toHaveLength(0);
     expect(r.appliedUpdateIds).toHaveLength(0);
   });
@@ -219,11 +256,7 @@ describe("taskUpdates", () => {
     const first = applyTaskUpdates([task()], [update()], new Set());
     const seen = new Set(first.appliedUpdateIds);
     const moved = first.updatedTasks[0]!;
-    const again = applyTaskUpdates(
-      [{ ...moved, deadline: "2027-01-05" }],
-      [update()],
-      seen,
-    );
+    const again = applyTaskUpdates([{ ...moved, deadline: "2027-01-05" }], [update()], seen);
     expect(again.updatedTasks).toHaveLength(0);
     expect(again.appliedUpdateIds).toHaveLength(0);
   });
