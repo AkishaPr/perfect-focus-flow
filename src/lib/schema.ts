@@ -2,6 +2,7 @@ import { z } from "zod";
 import { toMin } from "./calendar";
 import {
   CONTENT_KINDS,
+  GOAL_METRICS,
   MISTAKE_CAUSES,
   SUBJECTS,
   TASK_TYPES,
@@ -108,6 +109,10 @@ export const goalSchema = z.object({
   type: taskType,
   target: z.number().finite().min(1),
   title: z.string().min(1),
+  subject: subject.optional(),
+  metric: z.enum(GOAL_METRICS).optional(),
+  notes: z.string().optional(),
+  sourceId: z.string().optional(),
 });
 
 export const blockSchema = z.object({
