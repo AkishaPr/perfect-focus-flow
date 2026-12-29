@@ -830,6 +830,27 @@
       "contentKind": "revision",
       "askHomework": true,
       "notes": "New on ap.lk December class PDFs: 2027 MAIN PAPER 8 ESSAY SM (https://ap.lk/class/2027-theory-mrev-mapa-onli-pa-ce-dec/pdf/2027-main-paper-8-essay-sm) and 2027 MAIN PAPER 08 MCQ MARKING SM (https://ap.lk/class/2027-theory-mrev-mapa-onli-pa-ce-dec/pdf/2027-main-paper-08-mcq-marking-sm). Paper 08 result not yet released (MCQ collected, written 12 Dec, present at centre). Self-mark/review against the schemes and log main mistakes."
+    },
+    {
+      "id": "ad22e4bb-4c1f-4360-9530-d26c8cfc13b0",
+      "title": "Full Paper 17 - timed attempt + upload essay (sheet sending closes 31 Dec 00:00)",
+      "subject": "physics",
+      "topic": "Full Paper 17",
+      "type": "paper",
+      "estimateMin": 180,
+      "deadline": "2026-12-30",
+      "importance": 5,
+      "splittable": false,
+      "minChunkMin": 60,
+      "status": "todo",
+      "carryOverCount": 0,
+      "createdAt": "2026-12-29T18:00:00.000Z",
+      "source": "ap.lk",
+      "sourceUrl": "https://ap.lk/papers",
+      "sourceId": "ap-lk:full-paper-17",
+      "contentKind": "paper",
+      "askHomework": false,
+      "notes": "New on ap.lk My Papers (checked 29 Dec 23:30): 2027 FULL PAPER 17, MCQ & Essay, in progress, window Tue 29 Dec until Thu 31 Dec, time shown 00:00-03:00, centre's exact day not set yet. Sheet sending open now until Thu 31 Dec 00:00 (about 1d left at check); only Essay upload control shown (PDF only, up to 60 MB), no MCQ upload control, no answer sheet recorded yet. Sit timed on 30 Dec and upload the essay PDF straight after, before 31 Dec 00:00."
     }
   ],
   "marks": [
