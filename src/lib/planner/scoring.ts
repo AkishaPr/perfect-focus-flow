@@ -87,7 +87,7 @@ export function buildScoringContext(args: {
   for (const g of args.goals) {
     const weekEnd = ymd(addDays(parseYmd(g.weekStart), 6));
     if (g.weekStart > todayStr || weekEnd < todayStr) continue;
-    const p = goalProgress(g, args.tasks);
+    const p = goalProgress(g, args.tasks, { marks: args.marks });
     goalNeed.set(g.id, clamp01((g.target - p.done) / g.target));
   }
   return {
