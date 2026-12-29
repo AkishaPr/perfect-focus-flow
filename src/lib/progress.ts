@@ -151,7 +151,8 @@ export interface WorkWeek {
   missedBlockMin: number;
 }
 
-type WorkData = Pick<StoreData, "tasks" | "goals" | "blocks">;
+type WorkData = Pick<StoreData, "tasks" | "goals" | "blocks"> &
+  Partial<Pick<StoreData, "sessions" | "marks">>;
 
 const minutesBetween = (start: string, end: string) => {
   const [sh = 0, sm = 0] = start.split(":").map(Number);
@@ -184,7 +185,14 @@ export function workForWeek(data: WorkData, anchor: Date): WorkWeek {
     onTime: withDeadline.filter((t) => completedOn(t)! <= t.deadline!).length,
     goals: data.goals
       .filter((g) => g.weekStart === ymd(monday))
-      .map((goal) => ({ goal, progress: goalProgress(goal, data.tasks) })),
+      .map((goal) => ({
+        goal,
+        progress: goalProgress(goal, data.tasks, {
+          sessions: data.sessions,
+          blocks: data.blocks,
+          marks: data.marks,
+        }),
+      })),
     missedBlocks: missed.length,
     missedBlockMin: missed.reduce((sum, b) => sum + minutesBetween(b.start, b.end), 0),
   };
