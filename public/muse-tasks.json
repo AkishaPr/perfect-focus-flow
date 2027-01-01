@@ -1545,6 +1545,13 @@
    "matchTitle": "Redo Paper 18 Q4 wedge dynamics + Q13 trig timed",
    "deadline": "2026-12-30",
    "reason": "Extended 7 days 2026-12-24 while recovering Physics Oscillations & Waves"
+  },
+  {
+   "id": "da4eb156-8ed6-4668-b087-ddfceaae416e",
+   "matchSourceId": "ap-lk:full-paper-17",
+   "matchTitle": "Full Paper 17 - timed attempt + upload essay (sheet sending closes 31 Dec 00:00)",
+   "deadline": "2027-01-02",
+   "reason": "ap.lk written upload reopened/extended: checked 2027-01-01 11:28, TIME LEFT 1d 12h 31m (implies ~00:00 3 Jan 2027; card also contradictorily shows Sending Not open yet / Until 31 Dec 00:00). No sheet submitted yet. Deadline moved to 2 Jan so upload lands before implied close."
   }
  ]
 }
